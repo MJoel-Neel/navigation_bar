@@ -119,7 +119,7 @@ export default function ComponentCard({ component, view = 'grid' }) {
         onClick={() => navigate(`/component/${component.id}`)}
       >
         <div className="overflow-hidden rounded-lg border border-border/70 bg-background">
-          <ComponentThumbnail {...thumbnailProps} className="h-44 w-full" />
+          <ComponentThumbnail {...thumbnailProps} className="aspect-16/10 w-full" />
         </div>
       </div>
 

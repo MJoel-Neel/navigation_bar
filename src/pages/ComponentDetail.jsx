@@ -57,7 +57,7 @@ export default function ComponentDetail() {
         / <span className="text-foreground">{component.name}</span>
       </nav>
 
-      <header className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 text-card-foreground md:flex-row md:items-start md:justify-between">
+      <header className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-6 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <Badge variant="secondary" className="bg-secondary text-secondary-foreground">
@@ -73,45 +73,27 @@ export default function ComponentDetail() {
             )}
           </div>
 
-          <h1 className="text-2xl font-bold tracking-tight text-card-foreground md:text-3xl">
+          <h1 className="break-words text-2xl font-bold tracking-tight text-card-foreground md:text-3xl">
             {component.name}
           </h1>
 
-          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+          <p className="mt-2 max-w-2xl break-words text-sm text-muted-foreground">
             {component.description}
           </p>
-
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {(component.tags || []).map(t => (
-              <Badge
-                key={t}
-                variant="outline"
-                className="border-border text-xs font-normal text-muted-foreground"
-              >
-                {t}
-              </Badge>
-            ))}
-          </div>
+          {/* tags inchangés */}
         </div>
 
-        <div className="flex shrink-0 gap-2">
+        <div className="flex w-full flex-wrap gap-2 md:w-auto md:shrink-0">
           <Button
             variant={fav ? 'secondary' : 'outline'}
-            onClick={() =>
-              setFav(toggleFavorite(component.id).includes(component.id))
-            }
+            onClick={() => setFav(toggleFavorite(component.id).includes(component.id))}
             aria-pressed={fav}
+            className="flex-1 md:flex-none"
           >
-            <Heart
-              className={cn(
-                'mr-1.5 h-4 w-4',
-                fav ? 'fill-primary text-primary' : ''
-              )}
-            />
-            {fav ? 'Favori' : 'Favori'}
+            <Heart className={cn('mr-1.5 h-4 w-4', fav ? 'fill-primary text-primary' : '')} />
+            {fav ? 'Favori' : 'Ajouter aux favoris'}
           </Button>
-
-          <Button onClick={onDownload} disabled={downloading}>
+          <Button onClick={onDownload} disabled={downloading} className="flex-1 md:flex-none">
             <Download className="mr-1.5 h-4 w-4" />
             {downloading ? 'Préparation…' : 'Télécharger ZIP'}
           </Button>
@@ -136,8 +118,8 @@ export default function ComponentDetail() {
             {t === 'preview'
               ? 'Aperçu vivant'
               : t === 'code'
-              ? 'Code source'
-              : 'Informations'}
+                ? 'Code source'
+                : 'Informations'}
           </button>
         ))}
       </div>

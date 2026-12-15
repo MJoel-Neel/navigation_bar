@@ -59,7 +59,7 @@ function DashboardContent() {
         </span>
       </div>
 
-      <div className="grid shrink-0 grid-cols-2 gap-2 @md:grid-cols-4">
+      <div className="grid shrink-0 grid-cols-2 gap-2 @lg:grid-cols-4">
         {['Revenus', 'Utilisateurs', 'Commandes', 'Conversion'].map((k, i) => (
           <div key={k} className="rounded-lg border border-border bg-card p-2.5">
             <div className="text-[11px] text-muted-foreground">{k}</div>
@@ -70,8 +70,8 @@ function DashboardContent() {
         ))}
       </div>
 
-      <div className="grid min-h-0 flex-1 gap-3 @md:grid-cols-3">
-        <div className="flex min-h-0 flex-col rounded-lg border border-border bg-card p-3 @md:col-span-2">
+      <div className="grid min-h-0 flex-1 gap-3 @lg:grid-cols-3">
+        <div className="flex min-h-0 flex-col rounded-lg border border-border bg-card p-3 @lg:col-span-2">
           <div className="mb-2 shrink-0 text-xs font-medium text-muted-foreground">
             Activité
           </div>
@@ -122,7 +122,7 @@ function EcommerceContent() {
         ))}
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-2 gap-3 @md:grid-cols-4">
+      <div className="grid min-h-0 flex-1 grid-cols-2 gap-3 @lg:grid-cols-4">
         {[1, 2, 3, 4].map(i => (
           <div
             key={i}
@@ -159,7 +159,7 @@ function SaasContent() {
         </p>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 @md:max-h-[300px] @md:grid-cols-3">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 @lg:max-h-[300px] @lg:grid-cols-3">
         {['Starter', 'Pro', 'Entreprise'].map((p, i) => (
           <div
             key={p}
@@ -280,7 +280,9 @@ export default function DemoStage({
   if (layout === 'sidebar') {
     return (
       <div className={`${rootClass} flex`}>
-        <div className="z-20 h-full shrink-0">{Component ? <Component /> : null}</div>
+        <div className="z-20 h-full max-w-[42%] shrink-0 @md:max-w-none">
+          {Component ? <Component /> : null}
+        </div>
         <div className="min-w-0 flex-1">{scrollable(renderContent())}</div>
       </div>
     )
