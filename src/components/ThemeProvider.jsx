@@ -10,11 +10,27 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     const root = document.documentElement
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const isDark = mode === 'dark' || (mode === 'system' && prefersDark)
+
     root.dataset.theme = theme
-    root.classList.toggle('dark', mode === 'dark')
+    root.classList.toggle('dark', isDark)
+    root.style.colorScheme = isDark ? 'dark' : 'light'
     localStorage.setItem(THEME_KEY, theme)
     localStorage.setItem(MODE_KEY, mode)
   }, [theme, mode])
+
+  useEffect(() => {
+    if (mode !== 'system') return
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = () => {
+      const root = document.documentElement
+      root.classList.toggle('dark', mq.matches)
+      root.style.colorScheme = mq.matches ? 'dark' : 'light'
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [mode])
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme, mode, setMode }}>

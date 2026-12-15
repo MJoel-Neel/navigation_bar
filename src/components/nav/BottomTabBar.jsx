@@ -1,33 +1,50 @@
 import { useState } from 'react'
+import { Home, Search, Star, User } from 'lucide-react'
 
 const tabs = [
-  { label: 'Accueil', icon: '⌂' },
-  { label: 'Recherche', icon: '⌕' },
-  { label: 'Favoris', icon: '★' },
-  { label: 'Profil', icon: '☺' },
+  { label: 'Accueil', icon: Home },
+  { label: 'Recherche', icon: Search },
+  { label: 'Favoris', icon: Star },
+  { label: 'Profil', icon: User },
 ]
 
 export default function BottomTabBar() {
   const [active, setActive] = useState('Accueil')
+
   return (
-    <nav aria-label="Navigation mobile" className="fixed bottom-0 left-0 right-0 bg-[#190b10]/95 backdrop-blur border-t border-rose-500/25">
-      <ul className="grid grid-cols-4 max-w-md mx-auto">
-        {tabs.map(t => (
-          <li key={t.label}>
-            <button
-              type="button"
-              onClick={() => setActive(t.label)}
-              aria-current={active === t.label ? 'page' : undefined}
-              className={`w-full py-3 flex flex-col items-center gap-0.5 text-[11px] transition-colors ${
-                active === t.label ? 'text-rose-400 font-medium' : 'text-rose-200/50'
-              }`}
-            >
-              <span aria-hidden="true" className="text-lg leading-none">{t.icon}</span>
-              {t.label}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div className="@container relative flex h-72 w-full flex-col overflow-hidden rounded-lg border border-border bg-muted/20 text-card-foreground">
+      <div className="flex-1 p-4">
+        <div className="rounded-xl border border-border bg-card p-4">
+          <p className="text-xs uppercase tracking-wide text-muted-foreground">Écran mobile</p>
+          <h3 className="mt-1 text-lg font-semibold">{active}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Contenu de démonstration. La barre d’onglets reste contenue dans son parent.
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Navigation mobile" className="mt-auto border-t border-border bg-card/95 backdrop-blur">
+        <ul className="mx-auto grid max-w-md grid-cols-4">
+          {tabs.map(t => {
+            const Icon = t.icon
+            return (
+              <li key={t.label}>
+                <button
+                  type="button"
+                  onClick={() => setActive(t.label)}
+                  aria-current={active === t.label ? 'page' : undefined}
+                  className={`flex w-full flex-col items-center gap-0.5 py-3 text-[11px] transition-colors ${
+                    active === t.label ? 'text-primary font-medium' : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {t.label}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
+    </div>
   )
 }

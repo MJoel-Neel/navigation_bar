@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, LayoutGrid } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import {
   Sheet,
   SheetContent,
@@ -9,6 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
+import { cn } from '@/lib/utils'
 import NavKitLogo from '../NavKitLogo.jsx'
 import ThemeSwitcher from '../ThemeSwitcher.jsx'
 
@@ -25,33 +26,26 @@ export default function Layout({ children }) {
 
   return (
     <div className="min-h-svh flex flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4">
-          <Link
-            to="/"
-            className="flex items-center gap-2 font-semibold tracking-tight"
-          >
+      <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4">
+          <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight shrink-0">
             <NavKitLogo className="h-7 w-7" />
-            <span>
-              Nav<span className="text-primary">Kit</span>
-            </span>
+            <span>Nav<span className="text-primary">Kit</span></span>
           </Link>
 
-          <nav
-            className="hidden md:flex items-center gap-1"
-            aria-label="Navigation principale"
-          >
+          <nav className="hidden md:flex items-center gap-1" aria-label="Navigation principale">
             {links.map(l => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 end={l.to === '/'}
                 className={({ isActive }) =>
-                  `rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                  cn(
+                    'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
                     isActive
                       ? 'bg-primary text-primary-foreground'
-                      : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
-                  }`
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  )
                 }
               >
                 {l.label}
@@ -59,42 +53,31 @@ export default function Layout({ children }) {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 shrink-0">
             <ThemeSwitcher />
-
-            <Button
-              variant="outline"
-              size="sm"
-              className="hidden sm:inline-flex"
-              render={<Link to="/explore" />}
+            <Link
+              to="/explore"
+              className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'hidden sm:inline-flex')}
             >
               <LayoutGrid className="mr-1.5 h-3.5 w-3.5" />
               Catalogue
-            </Button>
+            </Link>
 
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger
                 render={
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="md:hidden"
-                    aria-label="Ouvrir le menu"
-                  >
+                  <Button variant="ghost" size="icon" className="md:hidden" aria-label="Ouvrir le menu">
                     <Menu className="h-5 w-5" />
                   </Button>
                 }
               />
-              <SheetContent side="left" className="w-72">
+              <SheetContent side="left" className="w-72 bg-card text-card-foreground">
                 <SheetHeader>
                   <SheetTitle className="flex items-center gap-2">
                     <NavKitLogo className="h-6 w-6" /> NavKit
                   </SheetTitle>
                 </SheetHeader>
-                <nav
-                  className="mt-6 flex flex-col gap-1"
-                  aria-label="Navigation mobile"
-                >
+                <nav className="mt-6 flex flex-col gap-1" aria-label="Navigation mobile">
                   {links.map(l => (
                     <NavLink
                       key={l.to}
@@ -102,11 +85,12 @@ export default function Layout({ children }) {
                       end={l.to === '/'}
                       onClick={() => setOpen(false)}
                       className={({ isActive }) =>
-                        `rounded-md px-3 py-2 text-sm font-medium ${
+                        cn(
+                          'rounded-md px-3 py-2 text-sm font-medium',
                           isActive
                             ? 'bg-primary text-primary-foreground'
-                            : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
-                        }`
+                            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                        )
                       }
                     >
                       {l.label}
@@ -119,11 +103,9 @@ export default function Layout({ children }) {
         </div>
       </header>
 
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-8">
-        {children}
-      </main>
+      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-8">{children}</main>
 
-      <footer className="border-t py-6">
+      <footer className="border-t border-border py-6 mt-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-muted-foreground sm:flex-row">
           <div className="flex items-center gap-2">
             <NavKitLogo className="h-4 w-4" />

@@ -26,7 +26,7 @@ export default function Home() {
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-main max-w-3xl mx-auto">
           Des navigations <span className="text-accent">vivantes</span>, prêtes à explorer.
         </h1>
-        <p className="mt-4 text-muted max-w-2xl mx-auto text-base md:text-lg">
+        <p className="mt-4 text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
           Navbars, headers, sidebars et menus interactifs. Prévisualisez réellement le composant, inspectez son code coloré et téléchargez-le en ZIP.
         </p>
 
@@ -46,7 +46,7 @@ export default function Home() {
           </button>
         </form>
 
-        <div className="mt-6 flex flex-wrap justify-center gap-3 text-xs text-muted">
+        <div className="mt-6 flex flex-wrap justify-center gap-3 text-xs text-muted-foreground">
           <span className="px-3 py-1 rounded-full bg-card border border-line">{components.length} composants interactifs</span>
           <span className="px-3 py-1 rounded-full bg-card border border-line">3 thèmes rouge & braise</span>
           <span className="px-3 py-1 rounded-full bg-card border border-line">Code & ZIP inclus</span>
@@ -57,7 +57,7 @@ export default function Home() {
         <div className="flex items-end justify-between mb-5">
           <div>
             <h2 className="text-2xl font-semibold text-main">Catégories</h2>
-            <p className="text-sm text-muted">Parcourez par type de navigation</p>
+            <p className="text-sm text-muted-foreground">Parcourez par type de navigation</p>
           </div>
           <Link to="/categories" className="text-sm font-medium text-accent hover:underline">Toutes les catégories →</Link>
         </div>

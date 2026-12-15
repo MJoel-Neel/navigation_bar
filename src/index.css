@@ -29,95 +29,92 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* ========== THÈME CLAUDE (clair par défaut) ========== */
-:root,
-[data-theme="claude"] {
+/* Claude — clair (parchemin / terre cuite) */
+:root {
   --radius: 0.625rem;
-  --background: oklch(0.96 0.015 85);
+  --background: oklch(0.97 0.012 85);
   --foreground: oklch(0.22 0.02 45);
-  --card: oklch(0.98 0.01 85);
+  --card: oklch(0.985 0.008 85);
   --card-foreground: oklch(0.22 0.02 45);
-  --popover: oklch(0.98 0.01 85);
+  --popover: oklch(0.985 0.008 85);
   --popover-foreground: oklch(0.22 0.02 45);
-  --primary: oklch(0.55 0.16 35);
+  --primary: oklch(0.52 0.17 33);
   --primary-foreground: oklch(0.98 0.01 85);
-  --secondary: oklch(0.9 0.03 75);
-  --secondary-foreground: oklch(0.3 0.03 45);
-  --muted: oklch(0.92 0.02 80);
-  --muted-foreground: oklch(0.5 0.03 50);
-  --accent: oklch(0.58 0.18 30);
+  --secondary: oklch(0.91 0.025 78);
+  --secondary-foreground: oklch(0.28 0.03 45);
+  --muted: oklch(0.93 0.015 80);
+  --muted-foreground: oklch(0.42 0.03 50);
+  --accent: oklch(0.56 0.19 30);
   --accent-foreground: oklch(0.98 0.01 85);
-  --destructive: oklch(0.55 0.2 25);
+  --destructive: oklch(0.52 0.22 25);
   --destructive-foreground: oklch(0.98 0.01 85);
-  --border: oklch(0.85 0.02 75);
-  --input: oklch(0.85 0.02 75);
-  --ring: oklch(0.55 0.16 35);
+  --border: oklch(0.84 0.02 75);
+  --input: oklch(0.84 0.02 75);
+  --ring: oklch(0.52 0.17 33);
 }
 
-/* ========== THÈME CLAUDE (mode sombre) ========== */
-.dark[data-theme="claude"] {
+/* Claude — sombre */
+.dark {
   --background: oklch(0.18 0.015 30);
-  --foreground: oklch(0.92 0.02 80);
+  --foreground: oklch(0.93 0.015 80);
   --card: oklch(0.22 0.02 30);
-  --card-foreground: oklch(0.92 0.02 80);
+  --card-foreground: oklch(0.93 0.015 80);
   --popover: oklch(0.22 0.02 30);
-  --popover-foreground: oklch(0.92 0.02 80);
-  --primary: oklch(0.62 0.18 35);
+  --popover-foreground: oklch(0.93 0.015 80);
+  --primary: oklch(0.64 0.18 35);
   --primary-foreground: oklch(0.18 0.015 30);
   --secondary: oklch(0.28 0.02 30);
-  --secondary-foreground: oklch(0.92 0.02 80);
+  --secondary-foreground: oklch(0.93 0.015 80);
   --muted: oklch(0.26 0.02 30);
-  --muted-foreground: oklch(0.7 0.03 70);
-  --accent: oklch(0.65 0.2 30);
+  --muted-foreground: oklch(0.72 0.025 75);
+  --accent: oklch(0.66 0.19 32);
   --accent-foreground: oklch(0.18 0.015 30);
   --destructive: oklch(0.6 0.22 25);
   --destructive-foreground: oklch(0.18 0.015 30);
   --border: oklch(0.35 0.02 30);
   --input: oklch(0.35 0.02 30);
-  --ring: oklch(0.62 0.18 35);
+  --ring: oklch(0.64 0.18 35);
 }
 
-/* ========== THÈME DOOM 64 ========== */
+/* Doom 64 — rouges & gris acier */
 [data-theme="doom-64"] {
   --radius: 0.375rem;
-  --background: oklch(0.2178 0 0);
-  --foreground: oklch(0.9067 0 0);
-  --card: oklch(0.2850 0 0);
-  --card-foreground: oklch(0.9067 0 0);
-  --popover: oklch(0.2850 0 0);
-  --popover-foreground: oklch(0.9067 0 0);
-  --primary: oklch(0.6083 0.2090 27.0276);
-  --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.55 0.02 260);
-  --secondary-foreground: oklch(0.9067 0 0);
-  --muted: oklch(0.2645 0 0);
-  --muted-foreground: oklch(0.7058 0 0);
-  --accent: oklch(0.6083 0.2090 27.0276);
-  --accent-foreground: oklch(1.0000 0 0);
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.4091 0 0);
-  --input: oklch(0.4091 0 0);
-  --ring: oklch(0.6083 0.2090 27.0276);
+  --background: oklch(0.18 0.01 260);
+  --foreground: oklch(0.92 0.01 260);
+  --card: oklch(0.23 0.012 260);
+  --card-foreground: oklch(0.92 0.01 260);
+  --popover: oklch(0.23 0.012 260);
+  --popover-foreground: oklch(0.92 0.01 260);
+  --primary: oklch(0.58 0.22 27);
+  --primary-foreground: oklch(0.98 0.005 260);
+  --secondary: oklch(0.3 0.015 260);
+  --secondary-foreground: oklch(0.92 0.01 260);
+  --muted: oklch(0.26 0.012 260);
+  --muted-foreground: oklch(0.72 0.015 260);
+  --accent: oklch(0.62 0.23 27);
+  --accent-foreground: oklch(0.98 0.005 260);
+  --destructive: oklch(0.55 0.24 25);
+  --destructive-foreground: oklch(0.98 0.005 260);
+  --border: oklch(0.36 0.015 260);
+  --input: oklch(0.36 0.015 260);
+  --ring: oklch(0.58 0.22 27);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   body {
     @apply bg-background text-foreground antialiased;
   }
   html, body, #root {
+    min-height: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
+/* Conteneur des aperçus et miniatures */
 .preview-stage {
   container-type: inline-size;
-  overflow-x: hidden;
-}
-.preview-stage * {
-  max-width: 100%;
 }

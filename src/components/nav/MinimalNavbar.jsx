@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
 
 const links = [
   { label: 'Accueil', href: '#' },
@@ -10,36 +11,42 @@ const links = [
 export default function MinimalNavbar() {
   const [open, setOpen] = useState(false)
   return (
-    <nav className="bg-[#1b0d12] border-b border-rose-900/40 text-rose-50" aria-label="Navigation principale">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        <a href="#" className="flex items-center gap-2 font-semibold">
-          <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-rose-500 to-rose-700 flex items-center justify-center text-xs">N</span>
+    <nav className="@container relative w-full border-b border-border bg-card text-card-foreground" aria-label="Navigation principale">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+        <a href="#" className="flex items-center gap-2 font-semibold shrink-0">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-xs text-primary-foreground">N</span>
           Brand
         </a>
-        <ul className="hidden md:flex items-center gap-6">
+        <ul className="hidden @md:flex items-center gap-6">
           {links.map(l => (
             <li key={l.label}>
-              <a href={l.href} className="text-rose-200/80 hover:text-white text-sm font-medium transition-colors">{l.label}</a>
+              <a href={l.href} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                {l.label}
+              </a>
             </li>
           ))}
         </ul>
         <button
           type="button"
-          aria-label="Ouvrir le menu"
+          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={open}
           onClick={() => setOpen(o => !o)}
-          className="md:hidden p-2 rounded-lg border border-rose-900/50"
+          className="inline-flex @md:hidden h-9 w-9 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted"
         >
-          <span className="block w-5 h-0.5 bg-rose-100 mb-1" />
-          <span className="block w-5 h-0.5 bg-rose-100 mb-1" />
-          <span className="block w-5 h-0.5 bg-rose-100" />
+          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
       </div>
       {open && (
-        <ul className="md:hidden border-t border-rose-900/40 px-4 py-2 space-y-1 bg-[#160a0e]">
+        <ul className="@md:hidden border-t border-border bg-card px-4 py-2 space-y-1">
           {links.map(l => (
             <li key={l.label}>
-              <a href={l.href} className="block px-2 py-2 rounded text-rose-200 hover:bg-rose-500/10 text-sm">{l.label}</a>
+              <a
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                {l.label}
+              </a>
             </li>
           ))}
         </ul>

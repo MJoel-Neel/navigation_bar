@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { Menu, X, ChevronDown } from 'lucide-react'
 
 const pages = [
   { title: 'Dashboard', desc: 'Vue d’ensemble', svg: 'm1' },
   { title: 'Analytics', desc: 'Mesures temps réel', svg: 'm2' },
   { title: 'Rapports', desc: 'Exports et historique', svg: 'm3' },
 ]
+
 const components = [
   { title: 'Boutons', desc: 'Actions', svg: 'c1' },
   { title: 'Cartes', desc: 'Conteneurs', svg: 'c2' },
@@ -12,28 +14,20 @@ const components = [
 ]
 
 function ThumbSvg({ variant }) {
-  // SVG modifiable — remplacez par vos visuels définitifs
-  const colors = {
-    m1: ['#f43f5e', '#881337'],
-    m2: ['#fb7185', '#4c0519'],
-    m3: ['#fda4af', '#7f1d1d'],
-    c1: ['#e11d48', '#3b0764'],
-    c2: ['#fb7185', '#9f1239'],
-    c3: ['#f472b6', '#500724'],
-  }[variant] || ['#f43f5e', '#1f0a10']
+  const id = `grad-${variant}`
   return (
-    <svg viewBox="0 0 120 68" className="w-full h-16 rounded-lg border border-rose-500/20">
+    <svg viewBox="0 0 120 68" className="h-16 w-full rounded-lg border border-border">
       <defs>
-        <linearGradient id={`g-${variant}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={colors[0]} stopOpacity="0.85" />
-          <stop offset="100%" stopColor={colors[1]} stopOpacity="0.9" />
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.75" />
         </linearGradient>
       </defs>
-      <rect width="120" height="68" rx="8" fill={`url(#g-${variant})`} />
-      <rect x="10" y="12" width="44" height="6" rx="3" fill="white" opacity="0.85" />
-      <rect x="10" y="24" width="80" height="4" rx="2" fill="white" opacity="0.45" />
-      <rect x="10" y="34" width="60" height="4" rx="2" fill="white" opacity="0.3" />
-      <circle cx="98" cy="46" r="12" fill="white" opacity="0.18" />
+      <rect width="120" height="68" rx="8" fill={`url(#${id})`} />
+      <rect x="10" y="12" width="44" height="6" rx="3" fill="var(--primary-foreground)" opacity="0.9" />
+      <rect x="10" y="24" width="80" height="4" rx="2" fill="var(--primary-foreground)" opacity="0.45" />
+      <rect x="10" y="34" width="60" height="4" rx="2" fill="var(--primary-foreground)" opacity="0.3" />
+      <circle cx="98" cy="46" r="12" fill="var(--primary-foreground)" opacity="0.18" />
     </svg>
   )
 }
@@ -54,39 +48,51 @@ export default function MegaMenuHeader() {
   }, [])
 
   return (
-    <header ref={ref} className="bg-[#190b10] border-b border-rose-900/40 text-rose-50 relative z-30" aria-label="En-tête principal">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center gap-6">
-        <a href="#" className="font-semibold">Brand</a>
-        <nav aria-label="Navigation principale" className="hidden md:flex items-center gap-1">
+    <header ref={ref} className="@container relative z-30 w-full border-b border-border bg-card text-card-foreground" aria-label="En-tête principal">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+        <a href="#" className="font-semibold shrink-0">Brand</a>
+
+        <nav aria-label="Navigation principale" className="hidden @md:flex items-center gap-1">
           <button
             type="button"
             aria-expanded={open === 'pages'}
             onClick={() => setOpen(open === 'pages' ? null : 'pages')}
-            className="px-3.5 py-2 rounded-lg text-sm text-rose-100/80 hover:text-white hover:bg-rose-500/10 transition-colors"
+            className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
           >
-            Pages ▾
+            Pages <ChevronDown className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             aria-expanded={open === 'components'}
             onClick={() => setOpen(open === 'components' ? null : 'components')}
-            className="px-3.5 py-2 rounded-lg text-sm text-rose-100/80 hover:text-white hover:bg-rose-500/10 transition-colors"
+            className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
           >
-            Composants ▾
+            Composants <ChevronDown className="h-3.5 w-3.5" />
           </button>
-          <a href="#" className="px-3.5 py-2 rounded-lg text-sm text-rose-100/80 hover:text-white hover:bg-rose-500/10">Tarifs</a>
+          <a href="#" className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Tarifs</a>
         </nav>
+
+        <button
+          type="button"
+          aria-label={open === 'mobile' ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-expanded={open === 'mobile'}
+          onClick={() => setOpen(open === 'mobile' ? null : 'mobile')}
+          className="inline-flex @md:hidden h-9 w-9 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted"
+        >
+          {open === 'mobile' ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
       </div>
 
+      {/* Mega menu desktop */}
       {open === 'pages' && (
-        <div className="absolute left-0 right-0 border-t border-rose-900/40 bg-[#1b0c12] shadow-2xl">
-          <ul className="max-w-6xl mx-auto px-4 py-4 grid sm:grid-cols-3 gap-3">
+        <div className="hidden @md:block absolute left-0 right-0 border-t border-border bg-card shadow-lg">
+          <ul className="mx-auto grid max-w-6xl grid-cols-3 gap-3 px-4 py-4">
             {pages.map(p => (
               <li key={p.title}>
-                <a href="#" className="block p-3 rounded-xl hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-colors">
+                <a href="#" className="block rounded-xl border border-transparent p-3 hover:border-border hover:bg-muted/60">
                   <ThumbSvg variant={p.svg} />
-                  <div className="font-medium text-sm text-white mt-2">{p.title}</div>
-                  <div className="text-xs text-rose-200/60">{p.desc}</div>
+                  <div className="mt-2 text-sm font-medium text-card-foreground">{p.title}</div>
+                  <div className="text-xs text-muted-foreground">{p.desc}</div>
                 </a>
               </li>
             ))}
@@ -95,18 +101,52 @@ export default function MegaMenuHeader() {
       )}
 
       {open === 'components' && (
-        <div className="absolute left-0 right-0 border-t border-rose-900/40 bg-[#1b0c12] shadow-2xl">
-          <ul className="max-w-6xl mx-auto px-4 py-4 grid sm:grid-cols-3 gap-3">
+        <div className="hidden @md:block absolute left-0 right-0 border-t border-border bg-card shadow-lg">
+          <ul className="mx-auto grid max-w-6xl grid-cols-3 gap-3 px-4 py-4">
             {components.map(p => (
               <li key={p.title}>
-                <a href="#" className="block p-3 rounded-xl hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-colors">
+                <a href="#" className="block rounded-xl border border-transparent p-3 hover:border-border hover:bg-muted/60">
                   <ThumbSvg variant={p.svg} />
-                  <div className="font-medium text-sm text-white mt-2">{p.title}</div>
-                  <div className="text-xs text-rose-200/60">{p.desc}</div>
+                  <div className="mt-2 text-sm font-medium text-card-foreground">{p.title}</div>
+                  <div className="text-xs text-muted-foreground">{p.desc}</div>
                 </a>
               </li>
             ))}
           </ul>
+        </div>
+      )}
+
+      {/* Menu mobile accordéon */}
+      {open === 'mobile' && (
+        <div className="@md:hidden border-t border-border bg-card px-4 py-3 space-y-4">
+          <div>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Pages</p>
+            <div className="grid grid-cols-1 gap-2">
+              {pages.map(p => (
+                <a key={p.title} href="#" className="flex items-center gap-3 rounded-lg border border-border p-2 hover:bg-muted">
+                  <div className="w-20 shrink-0"><ThumbSvg variant={p.svg} /></div>
+                  <div>
+                    <div className="text-sm font-medium text-card-foreground">{p.title}</div>
+                    <div className="text-xs text-muted-foreground">{p.desc}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Composants</p>
+            <div className="grid grid-cols-1 gap-2">
+              {components.map(p => (
+                <a key={p.title} href="#" className="flex items-center gap-3 rounded-lg border border-border p-2 hover:bg-muted">
+                  <div className="w-20 shrink-0"><ThumbSvg variant={p.svg} /></div>
+                  <div>
+                    <div className="text-sm font-medium text-card-foreground">{p.title}</div>
+                    <div className="text-xs text-muted-foreground">{p.desc}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </header>

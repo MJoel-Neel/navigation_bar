@@ -1,14 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 
-/**
- * Miniature vivante d’un composant de navigation.
- * Rend le composant dans une largeur de conception fixe (designWidth),
- * puis l’échelle pour remplir exactement le cadre disponible.
- */
 export default function ComponentThumbnail({
   component: Comp,
   designWidth = 1200,
-  className = 'h-36 w-full',
+  className = 'h-40 w-full',
 }) {
   const outerRef = useRef(null)
   const [dims, setDims] = useState({ scale: 0.3, innerHeight: 480 })
@@ -19,7 +14,7 @@ export default function ComponentThumbnail({
 
     const update = () => {
       const w = el.clientWidth
-      const h = el.clientHeight || 144
+      const h = el.clientHeight || 160
       if (w <= 0) return
       const scale = w / designWidth
       setDims({ scale, innerHeight: h / scale })
@@ -34,10 +29,11 @@ export default function ComponentThumbnail({
   return (
     <div
       ref={outerRef}
-      className={`relative overflow-hidden bg-muted/40 ${className}`}
+      className={`relative overflow-hidden bg-muted/30 pointer-events-none select-none ${className}`}
+      aria-hidden="true"
     >
       <div
-        className="pointer-events-none absolute left-0 top-0 origin-top-left"
+        className="absolute left-0 top-0 origin-top-left"
         style={{
           width: designWidth,
           height: dims.innerHeight,

@@ -5,6 +5,9 @@ import PreviewFrame from '../components/PreviewFrame.jsx'
 import CodeViewer from '../components/CodeViewer.jsx'
 import { isFavorite, toggleFavorite } from '../lib/favorites.js'
 import { downloadComponent } from '../lib/download.js'
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Heart , Download} from 'lucide-react'
 
 export default function ComponentDetail() {
   const { id } = useParams()
@@ -41,51 +44,44 @@ export default function ComponentDetail() {
         <span className="text-main">{component.name}</span>
       </nav>
 
-      <header className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 bg-card border border-line rounded-2xl p-6">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent text-xs font-medium">
+      <header className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 text-card-foreground md:flex-row md:items-start md:justify-between">
+        <div className="min-w-0">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            <Badge variant="secondary" className="bg-secondary text-secondary-foreground">
               {component.category}
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-muted text-muted text-xs">
+            </Badge>
+            <Badge variant="outline" className="border-border text-muted-foreground">
               {component.subcategory}
-            </span>
-            {component.svgHover && (
-              <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-xs">
-                SVG modifiable
-              </span>
-            )}
+            </Badge>
           </div>
-          <h1 className="text-3xl font-bold text-main">{component.name}</h1>
-          <p className="text-muted mt-2 max-w-2xl text-sm">{component.description}</p>
-          <div className="flex flex-wrap gap-1.5 mt-3">
+          <h1 className="text-2xl font-bold tracking-tight text-card-foreground md:text-3xl">
+            {component.name}
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+            {component.description}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
             {(component.tags || []).map(t => (
-              <span key={t} className="px-2 py-0.5 rounded-md bg-muted text-xs text-muted">{t}</span>
+              <Badge key={t} variant="outline" className="border-border text-xs font-normal text-muted-foreground">
+                {t}
+              </Badge>
             ))}
           </div>
         </div>
 
-        <div className="flex gap-2 shrink-0">
-          <button
-            type="button"
+        <div className="flex shrink-0 gap-2">
+          <Button
+            variant={fav ? 'secondary' : 'outline'}
             onClick={() => setFav(toggleFavorite(component.id).includes(component.id))}
             aria-pressed={fav}
-            className={`px-4 py-2 rounded-xl border text-sm font-medium transition-colors ${
-              fav
-                ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
-                : 'border-line text-muted hover:text-main hover:border-line-strong'
-            }`}
           >
-            {fav ? '★ Favori' : '☆ Favori'}
-          </button>
-          <button
-            type="button"
-            onClick={onDownload}
-            disabled={downloading}
-            className="px-4 py-2 rounded-xl bg-accent hover:bg-accent-hover text-white text-sm font-medium disabled:opacity-60 transition-colors"
-          >
+            <Heart className={`mr-1.5 h-4 w-4 ${fav ? 'fill-primary text-primary' : ''}`} />
+            {fav ? 'Favori' : 'Ajouter aux favoris'}
+          </Button>
+          <Button onClick={onDownload} disabled={downloading}>
+            <Download className="mr-1.5 h-4 w-4" />
             {downloading ? 'Préparation…' : 'Télécharger ZIP'}
-          </button>
+          </Button>
         </div>
       </header>
 
@@ -97,11 +93,10 @@ export default function ComponentDetail() {
             role="tab"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={`px-4 py-2.5 text-sm -mb-px border-b-2 transition-colors ${
-              tab === t
+            className={`px-4 py-2.5 text-sm -mb-px border-b-2 transition-colors ${tab === t
                 ? 'border-accent text-main font-medium'
                 : 'border-transparent text-muted hover:text-main'
-            }`}
+              }`}
           >
             {t === 'preview' ? 'Aperçu vivant' : t === 'code' ? 'Code source' : 'Informations'}
           </button>
