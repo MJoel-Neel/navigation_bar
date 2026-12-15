@@ -2,6 +2,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 
 export const DEMO_SECTIONS = [
   { id: 'hero', label: 'Hero marketing' },
+  { id: 'hero-dark', label: 'Hero sombre' },
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'ecommerce', label: 'E-commerce' },
   { id: 'saas', label: 'SaaS / Pricing' },
@@ -11,6 +12,7 @@ export const DEMO_SECTIONS = [
   { id: 'social', label: 'Social / Feed' },
   { id: 'media', label: 'Média / Streaming' },
   { id: 'crm', label: 'CRM / Finance' },
+  { id: 'long', label: 'Page longue (scroll)' },
   { id: 'blank', label: 'Surface vide' },
 ]
 
@@ -123,11 +125,10 @@ function EcommerceContent() {
         {['Tous', 'Nouveautés', 'Promotions', 'Accessoires'].map((c, i) => (
           <span
             key={c}
-            className={`rounded-full px-2.5 py-1 text-[11px] ${
-              i === 0
-                ? 'bg-primary text-primary-foreground'
-                : 'border border-border text-muted-foreground'
-            }`}
+            className={`rounded-full px-2.5 py-1 text-[11px] ${i === 0
+              ? 'bg-primary text-primary-foreground'
+              : 'border border-border text-muted-foreground'
+              }`}
           >
             {c}
           </span>
@@ -180,11 +181,10 @@ function SaasContent() {
         {['Starter', 'Pro', 'Entreprise'].map((p, i) => (
           <div
             key={p}
-            className={`flex flex-col rounded-xl border p-4 ${
-              i === 1
-                ? 'border-primary bg-primary/5 shadow-sm'
-                : 'border-border bg-card'
-            }`}
+            className={`flex flex-col rounded-xl border p-4 ${i === 1
+              ? 'border-primary bg-primary/5 shadow-sm'
+              : 'border-border bg-card'
+              }`}
           >
             <div className="text-xs font-medium text-muted-foreground">{p}</div>
             <div className="mt-1 text-lg font-bold @md:text-xl">
@@ -196,11 +196,10 @@ function SaasContent() {
               <li>• Analytique avancée</li>
             </ul>
             <div
-              className={`mt-3 rounded-lg py-1.5 text-center text-xs font-medium ${
-                i === 1
-                  ? 'bg-primary text-primary-foreground'
-                  : 'border border-border'
-              }`}
+              className={`mt-3 rounded-lg py-1.5 text-center text-xs font-medium ${i === 1
+                ? 'bg-primary text-primary-foreground'
+                : 'border border-border'
+                }`}
             >
               Choisir
             </div>
@@ -266,9 +265,8 @@ function PortfolioContent() {
         {projects.map((p, idx) => (
           <div
             key={p.name}
-            className={`group flex min-h-27.5 flex-col justify-between rounded-xl border border-border bg-card p-3 overflow-hidden relative ${
-              idx === 0 ? '@md:col-span-2' : ''
-            }`}
+            className={`group flex min-h-27.5 flex-col justify-between rounded-xl border border-border bg-card p-3 overflow-hidden relative ${idx === 0 ? '@md:col-span-2' : ''
+              }`}
           >
             <div className={`pointer-events-none absolute inset-0 bg-linear-to-br ${p.tone}`} />
             <div className="relative z-10 flex items-center justify-between">
@@ -300,9 +298,8 @@ function DocsContent() {
           {toc.map((item, i) => (
             <li
               key={item}
-              className={`rounded px-2 py-1 ${
-                i === 0 ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground'
-              }`}
+              className={`rounded px-2 py-1 ${i === 0 ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground'
+                }`}
             >
               {item}
             </li>
@@ -381,7 +378,7 @@ function SocialContent() {
 function MediaContent() {
   return (
     <div className="flex h-full min-h-0 w-full flex-1 flex-col gap-3 p-4 @md:p-5">
-      <div className="relative flex min-h-37.5 flex-1 items-center justify-center overflow-hidden rounded-xl border border-border bg-gradient-to-br from-primary/30 via-accent/20 to-muted">
+      <div className="relative flex min-h-37.5 flex-1 items-center justify-center overflow-hidden rounded-xl border border-border bg-linear-to-br from-primary/30 via-accent/20 to-muted">
         <div className="flex h-11 w-11 items-center justify-center rounded-full bg-background/90 shadow-md">
           <span className="ml-0.5 text-sm text-primary">▶</span>
         </div>
@@ -467,6 +464,69 @@ function BlankContent() {
   )
 }
 
+
+function HeroDarkContent() {
+  return (
+    <div className="flex h-full min-h-full flex-1 flex-col justify-center gap-4 bg-linear-to-br from-zinc-900 via-zinc-800 to-primary/30 px-5 py-6 text-white @md:px-10">
+      <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[11px] text-white/80 backdrop-blur">
+        <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+        Hero sombre
+      </div>
+      <h2 className="text-2xl font-bold tracking-tight text-white @md:text-3xl">
+        Hero sombre pour tester les headers transparents
+      </h2>
+      <p className="max-w-xl text-sm text-white/70">
+        Faites défiler pour observer la barre passer d’un fond transparent à un fond solide.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <span className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-zinc-900">Commencer</span>
+        <span className="rounded-lg border border-white/20 px-4 py-2 text-sm text-white/90">Documentation</span>
+      </div>
+    </div>
+  )
+}
+
+function LongContent() {
+  return (
+    <div className="space-y-6 p-4 @md:p-6">
+      <section className="space-y-2">
+        <div className="text-[11px] uppercase tracking-wider text-primary">Section 01</div>
+        <h2 className="text-xl font-bold tracking-tight @md:text-2xl">
+          Page longue pour tester les barres au scroll
+        </h2>
+        <p className="max-w-2xl text-sm text-muted-foreground">
+          Faites défiler cette zone pour observer les barres qui se cachent, se replient ou
+          deviennent opaques.
+        </p>
+      </section>
+
+      {[1, 2, 3, 4, 5].map(i => (
+        <section key={i} className="space-y-3 rounded-xl border border-border bg-card p-5">
+          <h3 className="text-base font-semibold">Bloc de contenu #{i}</h3>
+          <p className="text-sm text-muted-foreground">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur vel sem vel arcu
+            dignissim fermentum. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Nullam quis risus eget urna mollis ornare vel eu leo. Cras mattis consectetur purus sit
+            amet fermentum. Aenean lacinia bibendum nulla sed consectetur.
+          </p>
+          <div className="grid grid-cols-2 gap-2 pt-1 @md:grid-cols-3">
+            {['Point clé', 'Second point', 'Troisième'].map(k => (
+              <div
+                key={k}
+                className="rounded-lg border border-border bg-muted/40 p-2 text-xs text-muted-foreground"
+              >
+                {k}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  )
+}
+
 function SectionContent({ section }) {
   switch (section) {
     case 'dashboard':
@@ -489,6 +549,10 @@ function SectionContent({ section }) {
       return <CrmContent />
     case 'blank':
       return <BlankContent />
+    case 'hero-dark':
+      return <HeroDarkContent />
+    case 'long':
+      return <LongContent />
     case 'hero':
     default:
       return <HeroContent />
@@ -553,6 +617,32 @@ export default function DemoStage({
         <div className="h-full w-full pt-14">{scrollable(renderContent())}</div>
         <div className="absolute inset-x-0 top-2 z-30 flex justify-center px-3">
           <div className="w-full max-w-2xl">{Component ? <Component /> : null}</div>
+        </div>
+      </div>
+    )
+  }
+
+  if (layout === 'scroll-top') {
+    return (
+      <div className={rootClass}>
+        <ScrollArea className="h-full w-full">
+          <div className="flex min-h-full w-full flex-col">
+            {Component ? <Component /> : null}
+            <div className="flex-1">{renderContent()}</div>
+          </div>
+        </ScrollArea>
+      </div>
+    )
+  }
+
+  if (layout === 'hero-overlay') {
+    return (
+      <div className={rootClass}>
+        <ScrollArea className="h-full w-full">
+          <div>{renderContent()}</div>
+        </ScrollArea>
+        <div className="absolute inset-x-0 top-0 z-30">
+          {Component ? <Component /> : null}
         </div>
       </div>
     )

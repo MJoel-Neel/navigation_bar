@@ -19,6 +19,7 @@ import BreadcrumbTabsSource from '../components/nav/BreadcrumbTabs.jsx?raw'
 import DualSidebarNav from '../components/nav/DualSidebarNav.jsx'
 import DualSidebarNavSource from '../components/nav/DualSidebarNav.jsx?raw'
 
+
 import DarkNavbar from '../components/nav/DarkNavbar.jsx'
 import DarkNavbarSource from '../components/nav/DarkNavbar.jsx?raw'
 import LightNavbar from '../components/nav/LightNavbar.jsx'
@@ -39,6 +40,27 @@ import SpaciousNavbar from '../components/nav/SpaciousNavbar.jsx'
 import SpaciousNavbarSource from '../components/nav/SpaciousNavbar.jsx?raw'
 import CardBasedNavbar from '../components/nav/CardBasedNavbar.jsx'
 import CardBasedNavbarSource from '../components/nav/CardBasedNavbar.jsx?raw'
+
+import StandardHeader from '../components/nav/StandardHeader.jsx'
+import StandardHeaderSource from '../components/nav/StandardHeader.jsx?raw'
+import DoubleRowHeader from '../components/nav/DoubleRowHeader.jsx'
+import DoubleRowHeaderSource from '../components/nav/DoubleRowHeader.jsx?raw'
+import CenteredLogoHeader from '../components/nav/CenteredLogoHeader.jsx'
+import CenteredLogoHeaderSource from '../components/nav/CenteredLogoHeader.jsx?raw'
+import SplitHeader from '../components/nav/SplitHeader.jsx'
+import SplitHeaderSource from '../components/nav/SplitHeader.jsx?raw'
+import UtilityHeader from '../components/nav/UtilityHeader.jsx'
+import UtilityHeaderSource from '../components/nav/UtilityHeader.jsx?raw'
+import HideOnScrollHeader from '../components/nav/HideOnScrollHeader.jsx'
+import HideOnScrollHeaderSource from '../components/nav/HideOnScrollHeader.jsx?raw'
+import ShrinkingHeader from '../components/nav/ShrinkingHeader.jsx'
+import ShrinkingHeaderSource from '../components/nav/ShrinkingHeader.jsx?raw'
+import TransparentHeroHeader from '../components/nav/TransparentHeroHeader.jsx'
+import TransparentHeroHeaderSource from '../components/nav/TransparentHeroHeader.jsx?raw'
+import EcommerceHeader from '../components/nav/EcommerceHeader.jsx'
+import EcommerceHeaderSource from '../components/nav/EcommerceHeader.jsx?raw'
+import AuthHeader from '../components/nav/AuthHeader.jsx'
+import AuthHeaderSource from '../components/nav/AuthHeader.jsx?raw'
 
 function entry(cfg) {
   return {
@@ -404,5 +426,175 @@ export const components = [
     thumbnailSection: 'ecommerce',
     component: CardBasedNavbar,
     source: CardBasedNavbarSource,
+  }),
+  entry({
+    id: 'standard-header',
+    name: 'Standard Header',
+    description: 'Header classique à trois zones : logo à gauche, navigation centrée, actions à droite.',
+    category: 'Header',
+    subcategory: 'Standard Header',
+    tags: ['standard', 'three-zone', 'classic', 'top'],
+    style: 'Modern',
+    position: 'Top',
+    behavior: 'Dropdown',
+    usage: ['Landing Page', 'Business Website', 'SaaS'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'hero',
+    component: StandardHeader,
+    source: StandardHeaderSource,
+  }),
+  entry({
+    id: 'double-row-header',
+    name: 'Double-row Header',
+    description: 'Deux rangées : barre utilitaire (contact, langue) au-dessus, navigation principale en dessous.',
+    category: 'Header',
+    subcategory: 'Double-row Header',
+    tags: ['double-row', 'utility', 'contact', 'lang-switch'],
+    style: 'Modern',
+    position: 'Top',
+    behavior: 'Dropdown',
+    usage: ['Business Website', 'E-commerce'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'portfolio',
+    component: DoubleRowHeader,
+    source: DoubleRowHeaderSource,
+  }),
+  entry({
+    id: 'centered-logo-header',
+    name: 'Centered Logo Header',
+    description: 'Logo centré avec navigation répartie de part et d’autre ; menu mobile en accordéon.',
+    category: 'Header',
+    subcategory: 'Centered Logo Header',
+    tags: ['centered', 'logo', 'split-nav', 'brand'],
+    style: 'Minimal',
+    position: 'Top',
+    behavior: 'Dropdown',
+    usage: ['Portfolio', 'Blog', 'Landing Page'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'portfolio',
+    component: CenteredLogoHeader,
+    source: CenteredLogoHeaderSource,
+  }),
+  entry({
+    id: 'split-header',
+    name: 'Split Header',
+    description: 'Header asymétrique : marque compacte à gauche, navigation alignée à droite, sans CTA.',
+    category: 'Header',
+    subcategory: 'Split Header',
+    tags: ['split', 'asymmetric', 'nav-right', 'minimal'],
+    style: 'Minimal',
+    position: 'Top',
+    behavior: 'Static',
+    usage: ['Documentation', 'Blog', 'Portfolio'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'docs',
+    component: SplitHeader,
+    source: SplitHeaderSource,
+  }),
+  entry({
+    id: 'utility-header',
+    name: 'Utility Header',
+    description: 'Bande utilitaire fine (36–40 px) : aide, langue, support, connexion. Pas de navigation principale.',
+    category: 'Header',
+    subcategory: 'Utility Header',
+    tags: ['utility', 'thin', 'meta', 'language'],
+    style: 'Compact',
+    position: 'Top',
+    behavior: 'Static',
+    usage: ['Application Web', 'Documentation'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'docs',
+    component: UtilityHeader,
+    source: UtilityHeaderSource,
+  }),
+  entry({
+    id: 'hide-on-scroll-header',
+    name: 'Hide-on-scroll Header',
+    description: 'Header sticky qui disparaît au scroll vers le bas et réapparaît dès qu’on remonte. Se révèle aussi à l’ouverture du menu.',
+    category: 'Header',
+    subcategory: 'Hide-on-scroll Header',
+    tags: ['scroll', 'auto-hide', 'sticky', 'reveal'],
+    style: 'Modern',
+    position: 'Sticky',
+    behavior: 'Scroll-aware',
+    usage: ['Landing Page', 'Blog', 'E-commerce'],
+    demoLayout: 'scroll-top',
+    demoOverlay: false,
+    thumbnailSection: 'long',
+    component: HideOnScrollHeader,
+    source: HideOnScrollHeaderSource,
+  }),
+  entry({
+    id: 'shrinking-header',
+    name: 'Shrinking Header',
+    description: 'Header sticky qui se compacte au scroll : hauteur, logo, liens et CTA réduisent progressivement.',
+    category: 'Header',
+    subcategory: 'Sticky Shrinking Header',
+    tags: ['scroll', 'shrink', 'sticky', 'compact'],
+    style: 'Modern',
+    position: 'Sticky',
+    behavior: 'Scroll-aware',
+    usage: ['Landing Page', 'SaaS', 'Portfolio'],
+    demoLayout: 'scroll-top',
+    demoOverlay: false,
+    thumbnailSection: 'long',
+    component: ShrinkingHeader,
+    source: ShrinkingHeaderSource,
+  }),
+  entry({
+    id: 'transparent-hero-header',
+    name: 'Transparent Hero Header',
+    description: 'Header transparent superposé à un hero sombre, qui devient solide et flouté dès qu’on quitte le haut de page.',
+    category: 'Header',
+    subcategory: 'Transparent Hero Header',
+    tags: ['transparent', 'overlay', 'scroll', 'hero'],
+    style: 'Glassmorphism',
+    position: 'Overlay',
+    behavior: 'Scroll-aware',
+    usage: ['Landing Page', 'SaaS', 'Portfolio'],
+    demoLayout: 'hero-overlay',
+    demoOverlay: true,
+    thumbnailSection: 'hero-dark',
+    component: TransparentHeroHeader,
+    source: TransparentHeroHeaderSource,
+  }),
+  entry({
+    id: 'ecommerce-header',
+    name: 'E-commerce Header',
+    description: 'Header de boutique : bandeau promo, recherche, favoris, compte, panier avec badge, puis rangée de catégories scrollable.',
+    category: 'E-commerce Navigation',
+    subcategory: 'E-commerce Header',
+    tags: ['ecommerce', 'search', 'cart', 'categories'],
+    style: 'Modern',
+    position: 'Top',
+    behavior: 'Dropdown',
+    usage: ['E-commerce'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'ecommerce',
+    component: EcommerceHeader,
+    source: EcommerceHeaderSource,
+  }),
+  entry({
+    id: 'auth-header',
+    name: 'Auth Header',
+    description: 'Header minimaliste pour les pages d’authentification : logo, retour, lien de connexion et bouton de création de compte.',
+    category: 'Header',
+    subcategory: 'Authentication Header',
+    tags: ['auth', 'minimal', 'login', 'signup'],
+    style: 'Minimal',
+    position: 'Top',
+    behavior: 'Static',
+    usage: ['Application Web', 'SaaS'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'saas',
+    component: AuthHeader,
+    source: AuthHeaderSource,
   }),
 ]
