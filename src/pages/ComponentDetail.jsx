@@ -73,11 +73,11 @@ export default function ComponentDetail() {
             )}
           </div>
 
-          <h1 className="break-words text-2xl font-bold tracking-tight text-card-foreground md:text-3xl">
+          <h1 className="wrap-break-word text-2xl font-bold tracking-tight text-card-foreground md:text-3xl">
             {component.name}
           </h1>
 
-          <p className="mt-2 max-w-2xl break-words text-sm text-muted-foreground">
+          <p className="mt-2 max-w-2xl wrap-break-word text-sm text-muted-foreground">
             {component.description}
           </p>
           {/* tags inchangés */}

@@ -137,7 +137,7 @@ export default function PreviewFrame({ component, componentName }) {
           {/* Scène de démo */}
           <Select value={section} onValueChange={setSection}>
             <SelectTrigger
-              className="h-9 w-full text-xs sm:w-[190px]"
+              className="h-9 w-full text-xs sm:w-47.5"
               aria-label="Scène de démonstration"
             >
               <SelectValue placeholder="Scène de démo" />

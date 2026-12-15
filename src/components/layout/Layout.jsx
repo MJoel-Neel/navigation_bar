@@ -12,12 +12,14 @@ import {
 import { cn } from '@/lib/utils'
 import NavKitLogo from '../NavKitLogo.jsx'
 import ThemeSwitcher from '../ThemeSwitcher.jsx'
+import { GithubIcon, LinkedinIcon } from '../BrandIcons.jsx'
 
 const links = [
   { to: '/', label: 'Accueil' },
   { to: '/explore', label: 'Explorer' },
   { to: '/categories', label: 'Catégories' },
   { to: '/favorites', label: 'Favoris' },
+  { to: '/contact', label: 'Contact' },
   { to: '/about', label: 'À propos' },
 ]
 
@@ -58,9 +60,13 @@ export default function Layout({ children }) {
           <div className="flex shrink-0 items-center gap-1">
             <ThemeSwitcher />
 
+            {/* Catalogue visible à partir de lg pour laisser de la place à 6 liens en md */}
             <Link
               to="/explore"
-              className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'hidden sm:inline-flex')}
+              className={cn(
+                buttonVariants({ variant: 'outline', size: 'sm' }),
+                'hidden lg:inline-flex'
+              )}
             >
               <LayoutGrid className="mr-1.5 h-3.5 w-3.5" />
               Catalogue
@@ -68,7 +74,10 @@ export default function Layout({ children }) {
 
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger
-                className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'md:hidden')}
+                className={cn(
+                  buttonVariants({ variant: 'ghost', size: 'icon' }),
+                  'md:hidden'
+                )}
                 aria-label="Ouvrir le menu"
               >
                 <Menu className="h-5 w-5" />
@@ -105,15 +114,37 @@ export default function Layout({ children }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-3 py-6 sm:px-4 sm:py-8">{children}</main>
+      <main className="mx-auto w-full max-w-7xl flex-1 px-3 py-6 sm:px-4 sm:py-8">
+        {children}
+      </main>
 
       <footer className="mt-10 border-t border-border py-6">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-muted-foreground sm:flex-row">
-          <div className="flex items-center gap-2">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <NavKitLogo className="h-4 w-4" />
             <span>NavKit — Composants de navigation React</span>
           </div>
-          <span>shadcn/ui · Tailwind v4 · tweakcn</span>
+
+          <div className="flex items-center gap-1">
+            <a
+              href="https://github.com/MJoel-Neel"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <GithubIcon className="h-3.5 w-3.5" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/joel-allohan"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <LinkedinIcon className="h-3.5 w-3.5" />
+              <span>LinkedIn</span>
+            </a>
+          </div>
         </div>
       </footer>
     </div>

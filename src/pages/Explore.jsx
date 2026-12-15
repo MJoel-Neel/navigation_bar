@@ -165,7 +165,7 @@ export default function Explore() {
 
                 <SheetContent
                   side="left"
-                  className="w-[310px] max-w-[90vw] overflow-y-auto bg-card p-0 text-card-foreground"
+                  className="w-77.5 max-w-[90vw] overflow-y-auto bg-card p-0 text-card-foreground"
                 >
                   <SheetHeader className="border-b border-border px-4 py-3">
                     <SheetTitle className="text-base">Filtres</SheetTitle>
@@ -182,7 +182,7 @@ export default function Explore() {
               </Sheet>
 
               <Select value={sort} onValueChange={setSort}>
-                <SelectTrigger className="h-9 w-[140px] text-sm sm:w-44" aria-label="Trier">
+                <SelectTrigger className="h-9 w-35 text-sm sm:w-44" aria-label="Trier">
                   <SelectValue placeholder="Trier" />
                 </SelectTrigger>
                 <SelectContent>

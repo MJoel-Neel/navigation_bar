@@ -80,7 +80,7 @@ function DashboardContent() {
           <div className="mb-2 shrink-0 text-xs font-medium text-muted-foreground">
             Activité
           </div>
-          <div className="flex min-h-[110px] flex-1 items-end gap-1.5">
+          <div className="flex min-h-27.5 flex-1 items-end gap-1.5">
             {bars.map((h, i) => (
               <div
                 key={i}
@@ -110,6 +110,13 @@ function DashboardContent() {
 }
 
 function EcommerceContent() {
+  const products = [
+    { name: 'Modèle 01', price: '19,00 €', image: `${import.meta.env.BASE_URL}demo-products/product-1.svg` },
+    { name: 'Modèle 02', price: '38,00 €', image: `${import.meta.env.BASE_URL}demo-products/product-2.svg` },
+    { name: 'Modèle 03', price: '57,00 €', image: `${import.meta.env.BASE_URL}demo-products/product-3.svg` },
+    { name: 'Modèle 04', price: '76,00 €', image: `${import.meta.env.BASE_URL}demo-products/product-4.svg` },
+  ]
+
   return (
     <div className="flex h-full min-h-0 w-full flex-1 flex-col gap-3 p-4 @md:p-5">
       <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -128,20 +135,25 @@ function EcommerceContent() {
       </div>
 
       <div className="grid min-h-0 flex-1 grid-cols-2 gap-3 @lg:grid-cols-4">
-        {[1, 2, 3, 4].map(i => (
+        {products.map(p => (
           <div
-            key={i}
+            key={p.name}
             className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-card"
           >
-            <div className="flex min-h-[60px] flex-1 items-center justify-center bg-gradient-to-br from-primary/20 to-accent/10 text-xs text-muted-foreground">
-              Produit {i}
+            <div className="relative min-h-[60px] flex-1 overflow-hidden bg-muted">
+              <img
+                src={p.image}
+                alt={`Visuel temporaire ${p.name}`}
+                className="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
+
             <div className="shrink-0 p-2.5">
-              <div className="truncate text-xs font-medium">Article {i}</div>
+              <div className="truncate text-xs font-medium">{p.name}</div>
               <div className="mt-1 flex items-center justify-between">
-                <span className="text-sm font-semibold text-primary">
-                  {i * 19},00 €
-                </span>
+                <span className="text-sm font-semibold text-primary">{p.price}</span>
                 <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
                   Ajouter
                 </span>
@@ -164,7 +176,7 @@ function SaasContent() {
         </p>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 @lg:max-h-[300px] @lg:grid-cols-3">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 @lg:max-h-75 @lg:grid-cols-3">
         {['Starter', 'Pro', 'Entreprise'].map((p, i) => (
           <div
             key={p}
@@ -254,11 +266,11 @@ function PortfolioContent() {
         {projects.map((p, idx) => (
           <div
             key={p.name}
-            className={`group flex min-h-[110px] flex-col justify-between rounded-xl border border-border bg-card p-3 overflow-hidden relative ${
+            className={`group flex min-h-27.5 flex-col justify-between rounded-xl border border-border bg-card p-3 overflow-hidden relative ${
               idx === 0 ? '@md:col-span-2' : ''
             }`}
           >
-            <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${p.tone}`} />
+            <div className={`pointer-events-none absolute inset-0 bg-linear-to-br ${p.tone}`} />
             <div className="relative z-10 flex items-center justify-between">
               <span className="rounded-full bg-background/80 px-2 py-0.5 text-[10px] font-medium text-foreground border border-border">
                 {p.tag}
@@ -369,11 +381,11 @@ function SocialContent() {
 function MediaContent() {
   return (
     <div className="flex h-full min-h-0 w-full flex-1 flex-col gap-3 p-4 @md:p-5">
-      <div className="relative flex min-h-[150px] flex-1 items-center justify-center overflow-hidden rounded-xl border border-border bg-gradient-to-br from-primary/30 via-accent/20 to-muted">
+      <div className="relative flex min-h-37.5 flex-1 items-center justify-center overflow-hidden rounded-xl border border-border bg-gradient-to-br from-primary/30 via-accent/20 to-muted">
         <div className="flex h-11 w-11 items-center justify-center rounded-full bg-background/90 shadow-md">
           <span className="ml-0.5 text-sm text-primary">▶</span>
         </div>
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-3">
+        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent p-3">
           <div className="text-xs font-semibold text-white">Épisode 04 — Navigation sans friction</div>
           <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/25">
             <div className="h-full w-1/3 rounded-full bg-primary" />
