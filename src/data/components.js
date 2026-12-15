@@ -19,6 +19,27 @@ import BreadcrumbTabsSource from '../components/nav/BreadcrumbTabs.jsx?raw'
 import DualSidebarNav from '../components/nav/DualSidebarNav.jsx'
 import DualSidebarNavSource from '../components/nav/DualSidebarNav.jsx?raw'
 
+import DarkNavbar from '../components/nav/DarkNavbar.jsx'
+import DarkNavbarSource from '../components/nav/DarkNavbar.jsx?raw'
+import LightNavbar from '../components/nav/LightNavbar.jsx'
+import LightNavbarSource from '../components/nav/LightNavbar.jsx?raw'
+import GradientNavbar from '../components/nav/GradientNavbar.jsx'
+import GradientNavbarSource from '../components/nav/GradientNavbar.jsx?raw'
+import OutlinedNavbar from '../components/nav/OutlinedNavbar.jsx'
+import OutlinedNavbarSource from '../components/nav/OutlinedNavbar.jsx?raw'
+import GlassPanelNavbar from '../components/nav/GlassPanelNavbar.jsx'
+import GlassPanelNavbarSource from '../components/nav/GlassPanelNavbar.jsx?raw'
+import BrutalistNavbar from '../components/nav/BrutalistNavbar.jsx'
+import BrutalistNavbarSource from '../components/nav/BrutalistNavbar.jsx?raw'
+import MaterialNavbar from '../components/nav/MaterialNavbar.jsx'
+import MaterialNavbarSource from '../components/nav/MaterialNavbar.jsx?raw'
+import CompactNavbar from '../components/nav/CompactNavbar.jsx'
+import CompactNavbarSource from '../components/nav/CompactNavbar.jsx?raw'
+import SpaciousNavbar from '../components/nav/SpaciousNavbar.jsx'
+import SpaciousNavbarSource from '../components/nav/SpaciousNavbar.jsx?raw'
+import CardBasedNavbar from '../components/nav/CardBasedNavbar.jsx'
+import CardBasedNavbarSource from '../components/nav/CardBasedNavbar.jsx?raw'
+
 function entry(cfg) {
   return {
     status: 'published',
@@ -38,6 +59,7 @@ function entry(cfg) {
 }
 
 export const components = [
+  // ─── Lot initial (10) ───────────────────────────────────────────────
   entry({
     id: 'minimal-navbar',
     name: 'Minimal Navbar',
@@ -210,5 +232,177 @@ export const components = [
     thumbnailSection: 'dashboard',
     component: DualSidebarNav,
     source: DualSidebarNavSource,
+  }),
+
+  // ─── Lot B. Apparence (10) ──────────────────────────────────────────
+  entry({
+    id: 'dark-navbar',
+    name: 'Dark Navbar',
+    description: 'Barre toujours sombre (noir profond, accent blanc), contraste élevé quel que soit le thème du site.',
+    category: 'Navbar',
+    subcategory: 'Top Navbar',
+    tags: ['dark', 'contrast', 'top', 'responsive'],
+    style: 'Dark',
+    position: 'Top',
+    behavior: 'Dropdown',
+    usage: ['SaaS', 'Landing Page', 'Portfolio'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'hero',
+    component: DarkNavbar,
+    source: DarkNavbarSource,
+  }),
+  entry({
+    id: 'light-navbar',
+    name: 'Light Navbar',
+    description: 'Barre toujours claire (blanc, accents ambre et zinc), lisible même en thème sombre.',
+    category: 'Navbar',
+    subcategory: 'Top Navbar',
+    tags: ['light', 'clean', 'top', 'responsive'],
+    style: 'Light',
+    position: 'Top',
+    behavior: 'Dropdown',
+    usage: ['Blog', 'E-commerce', 'Landing Page'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'blog',
+    component: LightNavbar,
+    source: LightNavbarSource,
+  }),
+  entry({
+    id: 'gradient-navbar',
+    name: 'Gradient Navbar',
+    description: 'Fond en dégradé primary → accent → primary, CTA contrasté et onglet actif marqué.',
+    category: 'Navbar',
+    subcategory: 'Top Navbar',
+    tags: ['gradient', 'vibrant', 'cta'],
+    style: 'Gradient',
+    position: 'Top',
+    behavior: 'Click',
+    usage: ['SaaS', 'Landing Page', 'Business Website'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'saas',
+    component: GradientNavbar,
+    source: GradientNavbarSource,
+  }),
+  entry({
+    id: 'outlined-navbar',
+    name: 'Outlined Navbar',
+    description: 'Navigation définie par des contours : liens en pilules bordées et CTA à double bordure.',
+    category: 'Navbar',
+    subcategory: 'Top Navbar',
+    tags: ['outlined', 'border', 'pill-links'],
+    style: 'Outlined',
+    position: 'Top',
+    behavior: 'Click',
+    usage: ['Portfolio', 'Business Website'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'portfolio',
+    component: OutlinedNavbar,
+    source: OutlinedNavbarSource,
+  }),
+  entry({
+    id: 'glass-panel-navbar',
+    name: 'Glass Panel Navbar',
+    description: 'Panneau flottant en verre dépoli avec reflet supérieur, coins arrondis et backdrop-blur.',
+    category: 'Navbar',
+    subcategory: 'Floating Navbar',
+    tags: ['glass', 'panel', 'floating', 'blur'],
+    style: 'Glassmorphism',
+    position: 'Floating',
+    behavior: 'Dropdown',
+    usage: ['SaaS', 'Landing Page', 'Portfolio'],
+    demoLayout: 'top',
+    demoOverlay: true,
+    thumbnailSection: 'hero',
+    component: GlassPanelNavbar,
+    source: GlassPanelNavbarSource,
+  }),
+  entry({
+    id: 'brutalist-navbar',
+    name: 'Brutalist Navbar',
+    description: 'Bordures épaisses, typographie mono majuscule, ombres dures et blocs pleins sans arrondi.',
+    category: 'Navbar',
+    subcategory: 'Top Navbar',
+    tags: ['brutalist', 'raw', 'mono', 'bold'],
+    style: 'Brutalist',
+    position: 'Top',
+    behavior: 'Click',
+    usage: ['Portfolio', 'Business Website'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'social',
+    component: BrutalistNavbar,
+    source: BrutalistNavbarSource,
+  }),
+  entry({
+    id: 'material-navbar',
+    name: 'Material Navbar',
+    description: 'Top app bar à la Material : élévation, actions icônes, avatar et rangée d’onglets.',
+    category: 'Navbar',
+    subcategory: 'Material App Bar',
+    tags: ['material', 'elevation', 'tabs', 'app-bar'],
+    style: 'Material',
+    position: 'Top',
+    behavior: 'Click',
+    usage: ['Dashboard', 'Application Web'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'dashboard',
+    component: MaterialNavbar,
+    source: MaterialNavbarSource,
+  }),
+  entry({
+    id: 'compact-navbar',
+    name: 'Compact Navbar',
+    description: 'Barre fine (44 px), textes et espacements réduits, idéale pour docs et outils denses.',
+    category: 'Navbar',
+    subcategory: 'Top Navbar',
+    tags: ['compact', 'dense', 'slim', 'utility'],
+    style: 'Compact',
+    position: 'Top',
+    behavior: 'Static',
+    usage: ['Documentation', 'Application Web'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'docs',
+    component: CompactNavbar,
+    source: CompactNavbarSource,
+  }),
+  entry({
+    id: 'spacious-navbar',
+    name: 'Spacious Navbar',
+    description: 'Barre haute (80 px), grande typographie, espacements généreux et CTA en pilule.',
+    category: 'Navbar',
+    subcategory: 'Top Navbar',
+    tags: ['spacious', 'airy', 'large', 'editorial'],
+    style: 'Spacious',
+    position: 'Top',
+    behavior: 'Dropdown',
+    usage: ['Portfolio', 'Landing Page', 'Blog'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'media',
+    component: SpaciousNavbar,
+    source: SpaciousNavbarSource,
+  }),
+  entry({
+    id: 'card-based-navbar',
+    name: 'Card-based Navbar',
+    description: 'Chaque entrée est une carte-tuile avec icône et libellé ; CTA en tuile pleine, grille mobile 2 colonnes.',
+    category: 'Navbar',
+    subcategory: 'Modular Navbar',
+    tags: ['card', 'tiles', 'icons', 'modular'],
+    style: 'Card-based',
+    position: 'Top',
+    behavior: 'Click',
+    usage: ['Application Web', 'SaaS', 'E-commerce'],
+    demoLayout: 'top',
+    demoOverlay: false,
+    thumbnailSection: 'ecommerce',
+    component: CardBasedNavbar,
+    source: CardBasedNavbarSource,
   }),
 ]

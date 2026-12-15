@@ -89,7 +89,7 @@ export default function CodeViewer({ files }) {
       </CardHeader>
 
       <CardContent className="p-0">
-        <ScrollArea className="h-[520px] w-full">
+        <ScrollArea className="h-130 w-full">
           <div className="flex font-mono text-xs leading-6">
             <div className="select-none border-r border-border bg-muted/30 px-3 py-4 text-right text-muted-foreground">
               {lines.map((_, i) => (

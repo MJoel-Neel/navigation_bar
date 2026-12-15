@@ -140,7 +140,7 @@ function EcommerceContent() {
             key={p.name}
             className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-card"
           >
-            <div className="relative min-h-[60px] flex-1 overflow-hidden bg-muted">
+            <div className="relative min-h-15 flex-1 overflow-hidden bg-muted">
               <img
                 src={p.image}
                 alt={`Visuel temporaire ${p.name}`}
