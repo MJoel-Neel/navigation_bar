@@ -2,7 +2,15 @@ import { Component, useEffect, useState } from 'react'
 import { Monitor, Tablet, Smartphone, Maximize2, RotateCcw, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { cn } from '@/lib/utils'
+import DemoStage, { DEMO_SECTIONS } from './DemoStage.jsx'
 
 class PreviewErrorBoundary extends Component {
   constructor(props) {
@@ -25,18 +33,23 @@ class PreviewErrorBoundary extends Component {
 }
 
 const DEVICES = [
-  { id: 'desktop', label: 'Desktop', icon: Monitor, width: '100%', height: 520 },
-  { id: 'tablet', label: 'Tablette', icon: Tablet, width: 768, height: 600 },
+  { id: 'desktop', label: 'Desktop', icon: Monitor, width: '100%', height: 560 },
+  { id: 'tablet', label: 'Tablette', icon: Tablet, width: 768, height: 620 },
   { id: 'mobile', label: 'Mobile', icon: Smartphone, width: 390, height: 680 },
 ]
 
 export default function PreviewFrame({ component, componentName }) {
+  const Comp = component.component
   const [device, setDevice] = useState('desktop')
+  const [section, setSection] = useState(component.thumbnailSection || 'hero')
   const [fullscreen, setFullscreen] = useState(false)
   const [key, setKey] = useState(0)
 
-  const d = DEVICES.find(x => x.id === device) || DEVICES[0]
-  const PreviewComp = component
+  // Réinitialise si on change de composant
+  useEffect(() => {
+    setSection(component.thumbnailSection || 'hero')
+    setKey(k => k + 1)
+  }, [component.id, component.thumbnailSection])
 
   useEffect(() => {
     function onKey(e) {
@@ -46,9 +59,23 @@ export default function PreviewFrame({ component, componentName }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [fullscreen])
 
+  const d = DEVICES.find(x => x.id === device) || DEVICES[0]
+
+  const layout =
+    component.demoLayout ||
+    (component.position === 'Left'
+      ? 'sidebar'
+      : component.position === 'Bottom'
+      ? 'bottom'
+      : component.position === 'Floating'
+      ? 'floating-top'
+      : 'top')
+
+  const overlay = Boolean(component.demoOverlay)
+
   const stage = (
     <div
-      className="preview-stage relative mx-auto overflow-x-hidden overflow-y-auto rounded-xl border border-border bg-background"
+      className="preview-stage @container relative mx-auto overflow-hidden rounded-xl border border-border bg-background shadow-inner"
       style={{
         width: device === 'desktop' ? '100%' : d.width,
         maxWidth: '100%',
@@ -56,16 +83,25 @@ export default function PreviewFrame({ component, componentName }) {
       }}
     >
       <PreviewErrorBoundary key={key}>
-        <PreviewComp />
+        <DemoStage
+          Component={Comp}
+          layout={layout}
+          overlay={overlay}
+          section={section}
+        />
       </PreviewErrorBoundary>
     </div>
   )
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-card-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-3 text-card-foreground">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-lg border border-border overflow-hidden" role="group" aria-label="Format d’écran">
+          <div
+            className="flex overflow-hidden rounded-lg border border-border"
+            role="group"
+            aria-label="Format d’écran"
+          >
             {DEVICES.map(dev => (
               <button
                 key={dev.id}
@@ -85,21 +121,29 @@ export default function PreviewFrame({ component, componentName }) {
             ))}
           </div>
 
+          <Select value={section} onValueChange={setSection}>
+            <SelectTrigger className="h-8 w-[180px] text-xs">
+              <SelectValue placeholder="Scène de démo" />
+            </SelectTrigger>
+            <SelectContent>
+              {DEMO_SECTIONS.map(s => (
+                <SelectItem key={s.id} value={s.id} className="text-xs">
+                  {s.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
           <Button variant="outline" size="sm" onClick={() => setKey(k => k + 1)}>
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
             Réinitialiser
           </Button>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="hidden lg:inline text-xs text-muted-foreground">
-            {device === 'mobile' ? 'Simulation mobile : le hamburger et les menus sont actifs' : 'Interagissez avec le composant'}
-          </span>
-          <Button size="sm" onClick={() => setFullscreen(f => !f)}>
-            <Maximize2 className="mr-1.5 h-3.5 w-3.5" />
-            {fullscreen ? 'Réduire' : 'Plein écran'}
-          </Button>
-        </div>
+        <Button size="sm" onClick={() => setFullscreen(f => !f)}>
+          <Maximize2 className="mr-1.5 h-3.5 w-3.5" />
+          {fullscreen ? 'Réduire' : 'Plein écran'}
+        </Button>
       </div>
 
       {fullscreen ? (
@@ -110,12 +154,12 @@ export default function PreviewFrame({ component, componentName }) {
               <X className="mr-1.5 h-3.5 w-3.5" /> Fermer
             </Button>
           </div>
-          <div className="flex-1 min-h-0 flex justify-center">{stage}</div>
+          <div className="flex min-h-0 flex-1 justify-center">{stage}</div>
         </div>
       ) : (
         <Card>
           <CardContent className="p-4">
-            <div className="flex justify-center overflow-x-hidden">{stage}</div>
+            <div className="flex justify-center">{stage}</div>
           </CardContent>
         </Card>
       )}

@@ -11,45 +11,58 @@ const links = [
 export default function MinimalNavbar() {
   const [open, setOpen] = useState(false)
   return (
-    <nav className="@container relative w-full border-b border-border bg-card text-card-foreground" aria-label="Navigation principale">
+    <nav
+      className="@container relative z-20 w-full border-b border-border bg-card text-card-foreground shadow-sm"
+      aria-label="Navigation principale"
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
-        <a href="#" className="flex items-center gap-2 font-semibold shrink-0">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-xs text-primary-foreground">N</span>
+        <a href="#" className="flex shrink-0 items-center gap-2 font-semibold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
+            N
+          </span>
           Brand
         </a>
+
         <ul className="hidden @md:flex items-center gap-6">
-          {links.map(l => (
-            <li key={l.label}>
-              <a href={l.href} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <button
-          type="button"
-          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-          aria-expanded={open}
-          onClick={() => setOpen(o => !o)}
-          className="inline-flex @md:hidden h-9 w-9 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted"
-        >
-          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
-      </div>
-      {open && (
-        <ul className="@md:hidden border-t border-border bg-card px-4 py-2 space-y-1">
           {links.map(l => (
             <li key={l.label}>
               <a
                 href={l.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
+
+        <button
+          type="button"
+          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-expanded={open}
+          onClick={() => setOpen(o => !o)}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted @md:hidden"
+        >
+          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
+      </div>
+
+      {open && (
+        <div className="absolute inset-x-0 top-full z-40 max-h-[70vh] overflow-y-auto border-b border-border bg-popover text-popover-foreground shadow-xl @md:hidden">
+          <ul className="space-y-1 p-3">
+            {links.map(l => (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </nav>
   )

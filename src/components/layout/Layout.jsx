@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, LayoutGrid } from 'lucide-react'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import {
   Sheet,
   SheetContent,
@@ -25,15 +25,17 @@ export default function Layout({ children }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="min-h-svh flex flex-col bg-background text-foreground">
+    <div className="flex min-h-svh flex-col bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4">
-          <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight shrink-0">
+          <Link to="/" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
             <NavKitLogo className="h-7 w-7" />
-            <span>Nav<span className="text-primary">Kit</span></span>
+            <span>
+              Nav<span className="text-primary">Kit</span>
+            </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1" aria-label="Navigation principale">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Navigation principale">
             {links.map(l => (
               <NavLink
                 key={l.to}
@@ -53,8 +55,9 @@ export default function Layout({ children }) {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex shrink-0 items-center gap-1">
             <ThemeSwitcher />
+
             <Link
               to="/explore"
               className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'hidden sm:inline-flex')}
@@ -65,12 +68,11 @@ export default function Layout({ children }) {
 
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger
-                render={
-                  <Button variant="ghost" size="icon" className="md:hidden" aria-label="Ouvrir le menu">
-                    <Menu className="h-5 w-5" />
-                  </Button>
-                }
-              />
+                className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'md:hidden')}
+                aria-label="Ouvrir le menu"
+              >
+                <Menu className="h-5 w-5" />
+              </SheetTrigger>
               <SheetContent side="left" className="w-72 bg-card text-card-foreground">
                 <SheetHeader>
                   <SheetTitle className="flex items-center gap-2">
@@ -103,9 +105,9 @@ export default function Layout({ children }) {
         </div>
       </header>
 
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-8">{children}</main>
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>
 
-      <footer className="border-t border-border py-6 mt-10">
+      <footer className="mt-10 border-t border-border py-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-muted-foreground sm:flex-row">
           <div className="flex items-center gap-2">
             <NavKitLogo className="h-4 w-4" />

@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams, useLocation } from 'react-router-dom'
 import { LayoutGrid, List, X } from 'lucide-react'
 import { components } from '../data/components.js'
 import { applyFilters } from '../lib/search.js'
@@ -8,6 +8,7 @@ import FilterPanel from '../components/FilterPanel.jsx'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { ScrollArea } from '@/components/ui/scroll-area'
 import {
   Select,
   SelectContent,
@@ -17,29 +18,41 @@ import {
 } from '@/components/ui/select'
 
 const PAGE_SIZE = 9
-
 const ALL_CATEGORIES = [...new Set(components.map(c => c.category))].sort()
-const ALL_POSITIONS  = [...new Set(components.map(c => c.position))].sort()
-const ALL_STYLES     = [...new Set(components.map(c => c.style))].sort()
-const ALL_BEHAVIORS  = [...new Set(components.map(c => c.behavior))].sort()
-const ALL_USAGE      = [...new Set(components.flatMap(c => c.usage || []))].sort()
-const ALL_TECH       = [...new Set(components.flatMap(c => c.tech || []))].sort()
+const ALL_POSITIONS = [...new Set(components.map(c => c.position))].sort()
+const ALL_STYLES = [...new Set(components.map(c => c.style))].sort()
+const ALL_BEHAVIORS = [...new Set(components.map(c => c.behavior))].sort()
+const ALL_USAGE = [...new Set(components.flatMap(c => c.usage || []))].sort()
+const ALL_TECH = [...new Set(components.flatMap(c => c.tech || []))].sort()
 
 export default function Explore() {
   const [params] = useSearchParams()
+  const location = useLocation()
   const [query, setQuery] = useState(params.get('q') || '')
   const [sort, setSort] = useState('name')
   const [view, setView] = useState('grid')
   const [page, setPage] = useState(1)
-  const [filters, setFilters] = useState(() => {
-    const initial = {
-      category: [], position: [], style: [],
-      behavior: [], usage: [], tech: [],
-    }
-    const cat = params.get('category')
-    if (cat) initial.category = [cat]
-    return initial
+  const [filters, setFilters] = useState({
+    category: [],
+    position: [],
+    style: [],
+    behavior: [],
+    usage: [],
+    tech: [],
   })
+
+  // 2.3 — Synchronisation URL -> état local
+  useEffect(() => {
+    const q = params.get('q') || ''
+    const cat = params.get('category') || ''
+    setQuery(q)
+    setFilters(f => ({
+      ...f,
+      category: cat ? [cat] : [],
+    }))
+    setPage(1)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search])
 
   const filtered = useMemo(
     () => applyFilters(components, { query, filters, sort }),
@@ -49,10 +62,7 @@ export default function Explore() {
   const total = filtered.length
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
   const safePage = Math.min(page, totalPages)
-  const pageItems = filtered.slice(
-    (safePage - 1) * PAGE_SIZE,
-    safePage * PAGE_SIZE
-  )
+  const pageItems = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE)
 
   function updateFilter(name, value) {
     setPage(1)
@@ -66,8 +76,12 @@ export default function Explore() {
 
   function clearAll() {
     setFilters({
-      category: [], position: [], style: [],
-      behavior: [], usage: [], tech: [],
+      category: [],
+      position: [],
+      style: [],
+      behavior: [],
+      usage: [],
+      tech: [],
     })
     setQuery('')
     setPage(1)
@@ -87,26 +101,30 @@ export default function Explore() {
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-        <FilterPanel
-          filters={filters}
-          onToggle={updateFilter}
-          onClear={clearAll}
-          groups={[
-            { name: 'category', label: 'Type', options: ALL_CATEGORIES },
-            { name: 'position', label: 'Position', options: ALL_POSITIONS },
-            { name: 'style', label: 'Style', options: ALL_STYLES },
-            { name: 'behavior', label: 'Comportement', options: ALL_BEHAVIORS },
-            { name: 'usage', label: 'Utilisation', options: ALL_USAGE },
-            { name: 'tech', label: 'Technologie', options: ALL_TECH },
-          ]}
-        />
+        <ScrollArea className="h-[calc(100vh-14rem)] pr-2">
+          <FilterPanel
+            filters={filters}
+            onToggle={updateFilter}
+            onClear={clearAll}
+            groups={[
+              { name: 'category', label: 'Type', options: ALL_CATEGORIES },
+              { name: 'position', label: 'Position', options: ALL_POSITIONS },
+              { name: 'style', label: 'Style', options: ALL_STYLES },
+              { name: 'behavior', label: 'Comportement', options: ALL_BEHAVIORS },
+              { name: 'usage', label: 'Utilisation', options: ALL_USAGE },
+              { name: 'tech', label: 'Technologie', options: ALL_TECH },
+            ]}
+          />
+        </ScrollArea>
 
         <div className="min-w-0 space-y-4">
-          {/* Barre d'outils */}
           <div className="flex flex-col gap-3 sm:flex-row">
             <Input
               value={query}
-              onChange={e => { setQuery(e.target.value); setPage(1) }}
+              onChange={e => {
+                setQuery(e.target.value)
+                setPage(1)
+              }}
               placeholder="Rechercher par nom, tag, style..."
               type="search"
               className="sm:flex-1"
@@ -143,7 +161,6 @@ export default function Explore() {
             </div>
           </div>
 
-          {/* Filtres actifs */}
           {(activeChips.length > 0 || query) && (
             <div className="flex flex-wrap items-center gap-2">
               {activeChips.map(({ name, value }) => (
@@ -172,12 +189,9 @@ export default function Explore() {
             {total} résultat(s)
           </p>
 
-          {/* Résultats */}
           {total === 0 ? (
             <div className="rounded-xl border border-dashed py-16 text-center">
-              <p className="font-medium">
-                Aucun composant ne correspond à votre recherche.
-              </p>
+              <p className="font-medium">Aucun composant ne correspond à votre recherche.</p>
               <Button className="mt-4" onClick={clearAll}>
                 Réinitialiser les filtres
               </Button>
@@ -198,12 +212,8 @@ export default function Explore() {
             </ul>
           )}
 
-          {/* Pagination */}
           {totalPages > 1 && (
-            <nav
-              aria-label="Pagination"
-              className="flex items-center justify-center gap-2 pt-2"
-            >
+            <nav aria-label="Pagination" className="flex items-center justify-center gap-2 pt-2">
               <Button
                 variant="outline"
                 size="sm"
