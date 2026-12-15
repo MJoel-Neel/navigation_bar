@@ -9,7 +9,7 @@ export function isFavorite(id) { return getFavorites().includes(id) }
 export function toggleFavorite(id) {
   const current = getFavorites()
   const next = current.includes(id) ? current.filter(x => x !== id) : [...current, id]
-  localStorage.setItem(KEY, JSON.stringify(next))
+  try { localStorage.setItem(KEY, JSON.stringify(next)) } catch {}
   window.dispatchEvent(new CustomEvent('navkit:favorites-changed'))
   return next
 }

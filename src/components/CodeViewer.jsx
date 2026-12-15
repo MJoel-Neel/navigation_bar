@@ -1,35 +1,49 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { Check, Copy } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
+
+// … highlight() inchangé, mais on utilise les classes du thème :
+// text-muted-foreground, text-primary, etc. au lieu de #hex codés en dur.
 
 export default function CodeViewer({ files }) {
   const [active, setActive] = useState(files[0]?.name)
   const [copied, setCopied] = useState(false)
   const current = files.find(f => f.name === active) || files[0]
+  const lines = useMemo(() => (current?.content || '').split('\n'), [current])
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(current.content)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
-    } catch {}
+    await navigator.clipboard.writeText(current.content)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
   }
 
   return (
-    <section className="bg-slate-950 rounded-xl overflow-hidden">
-      <div className="flex items-center justify-between border-b border-slate-800">
-        <div className="flex" role="tablist">
-          {files.map(f => (
-            <button key={f.name} type="button" role="tab" aria-selected={active === f.name}
-              onClick={() => setActive(f.name)}
-              className={`px-4 py-2.5 text-sm ${active === f.name ? 'bg-slate-900 text-white' : 'text-slate-400 hover:text-white'}`}>
-              {f.name}
-            </button>
-          ))}
-        </div>
-        <button type="button" onClick={copy} className="px-3 py-2 text-sm text-slate-300 hover:text-white">
+    <Card className="overflow-hidden">
+      <CardHeader className="flex-row items-center justify-between space-y-0 border-b bg-muted/40 px-3 py-2">
+        <Tabs value={active} onValueChange={setActive}>
+          <TabsList className="h-8">
+            {files.map(f => (
+              <TabsTrigger key={f.name} value={f.name} className="text-xs">{f.name}</TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+        <Button variant="ghost" size="sm" onClick={copy}>
+          {copied ? <Check className="mr-1.5 h-3.5 w-3.5" /> : <Copy className="mr-1.5 h-3.5 w-3.5" />}
           {copied ? 'Copié' : 'Copier'}
-        </button>
-      </div>
-      <pre className="p-4 text-sm overflow-auto text-slate-100 max-h-[600px]"><code>{current.content}</code></pre>
-    </section>
+        </Button>
+      </CardHeader>
+      <CardContent className="p-0">
+        <div className="max-h-[560px] overflow-auto bg-background font-mono text-xs leading-6">
+          <div className="flex">
+            <div className="select-none border-r bg-muted/30 px-3 py-4 text-right text-muted-foreground">
+              {lines.map((_, i) => <div key={i}>{i + 1}</div>)}
+            </div>
+            <pre className="flex-1 overflow-x-auto p-4"><code>{current.content}</code></pre>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   )
 }

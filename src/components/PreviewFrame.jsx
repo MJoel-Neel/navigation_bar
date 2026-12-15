@@ -1,37 +1,101 @@
-import { useMemo, useState } from 'react'
-import { buildPreviewDoc } from '../lib/preview.js'
+import { Component, useEffect, useState } from 'react'
+import { Monitor, Tablet, Smartphone, Maximize2, RotateCcw } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+class PreviewErrorBoundary extends Component {
+  constructor(props) { super(props); this.state = { error: null } }
+  static getDerivedStateFromError(error) { return { error } }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="m-4 rounded-lg bg-destructive/10 p-4 text-sm text-destructive">
+          Erreur de rendu : {this.state.error.message}
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
 
 const DEVICES = [
-  { id: 'desktop', label: 'Desktop', width: 1280, height: 720 },
-  { id: 'tablet', label: 'Tablette', width: 768, height: 900 },
-  { id: 'mobile', label: 'Mobile', width: 375, height: 720 },
+  { id: 'desktop', label: 'Desktop', icon: Monitor, width: '100%', height: 520 },
+  { id: 'tablet', label: 'Tablette', icon: Tablet, width: 768, height: 560 },
+  { id: 'mobile', label: 'Mobile', icon: Smartphone, width: 390, height: 620 },
 ]
 
-export default function PreviewFrame({ source, componentName }) {
+export default function PreviewFrame({ component, componentName }) {
   const [device, setDevice] = useState('desktop')
   const [fullscreen, setFullscreen] = useState(false)
-  const doc = useMemo(() => buildPreviewDoc(source, componentName), [source, componentName])
-  const d = DEVICES.find(x => x.id === device)
+  const [key, setKey] = useState(0)
+
+  const d = DEVICES.find(x => x.id === device) || DEVICES[0]
+  const PreviewComp = component
+
+  useEffect(() => {
+    function onKey(e) { if (e.key === 'Escape' && fullscreen) setFullscreen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [fullscreen])
+
+  const stage = (
+    <div
+      className="preview-stage relative overflow-x-hidden overflow-y-auto rounded-lg border bg-muted/30"
+      style={{
+        height: fullscreen ? 'calc(100vh - 8rem)' : d.height,
+        width: device === 'desktop' ? '100%' : d.width,
+        maxWidth: '100%',
+      }}
+    >
+      <div className="min-h-full">
+        <PreviewErrorBoundary key={key}>
+          <PreviewComp />
+        </PreviewErrorBoundary>
+      </div>
+    </div>
+  )
 
   return (
-    <section className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <div role="group" aria-label="Taille de l’aperçu" className="flex rounded-lg border border-slate-200 bg-white">
-          {DEVICES.map(dev => (
-            <button key={dev.id} type="button" onClick={() => setDevice(dev.id)} aria-pressed={device === dev.id}
-              className={`px-3 py-1.5 text-sm ${device === dev.id ? 'bg-slate-900 text-white' : 'text-slate-600'}`}>{dev.label}</button>
-          ))}
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Tabs value={device} onValueChange={setDevice}>
+            <TabsList>
+              {DEVICES.map(dev => (
+                <TabsTrigger key={dev.id} value={dev.id} className="gap-1.5">
+                  <dev.icon className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{dev.label}</span>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+          <Button variant="outline" size="sm" onClick={() => setKey(k => k + 1)}>
+            <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
+            Réinitialiser
+          </Button>
         </div>
-        <button type="button" onClick={() => setFullscreen(f => !f)}
-          className="px-3 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-700 hover:bg-slate-50">
+        <Button size="sm" onClick={() => setFullscreen(f => !f)}>
+          <Maximize2 className="mr-1.5 h-3.5 w-3.5" />
           {fullscreen ? 'Réduire' : 'Plein écran'}
-        </button>
+        </Button>
       </div>
-      <div className={`bg-slate-100 rounded-xl border border-slate-200 p-4 overflow-auto ${fullscreen ? 'fixed inset-0 z-50 rounded-none' : ''}`}>
-        <div className="mx-auto bg-white shadow-sm" style={{ width: d.width, maxWidth: '100%', height: fullscreen ? 'calc(100vh - 2rem)' : d.height }}>
-          <iframe title={`Aperçu de ${componentName}`} srcDoc={doc} className="w-full h-full border-0" sandbox="allow-scripts allow-same-origin" />
+
+      {fullscreen ? (
+        <div className="fixed inset-0 z-50 flex flex-col items-center bg-background/95 p-4 backdrop-blur">
+          <div className="mb-3 flex w-full max-w-6xl items-center justify-between">
+            <span className="text-sm font-medium">{componentName}</span>
+            <Button size="sm" variant="outline" onClick={() => setFullscreen(false)}>Fermer</Button>
+          </div>
+          {stage}
         </div>
-      </div>
-    </section>
+      ) : (
+        <Card>
+          <CardContent className="p-4">
+            <div className="flex justify-center overflow-x-hidden">{stage}</div>
+          </CardContent>
+        </Card>
+      )}
+    </div>
   )
 }

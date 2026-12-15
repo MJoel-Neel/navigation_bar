@@ -20,10 +20,8 @@ ${(component.tags || []).join(', ')}
 ${(component.tech || []).join(', ')}
 
 ## Installation
-
-1. Copiez le fichier JSX dans votre projet React.
-2. Assurez-vous que React 18+ et Tailwind CSS sont installés.
-3. Importez et utilisez le composant :
+1. Copiez ${component.component.name}.jsx dans votre projet React (Tailwind CSS 3 requis).
+2. Importez et utilisez :
 
 \`\`\`jsx
 import ${component.component.name} from './${component.component.name}.jsx'

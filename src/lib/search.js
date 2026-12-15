@@ -19,8 +19,8 @@ export function applyFilters(list, { query, filters, sort }) {
   if (active('behavior')) out = out.filter(c => filters.behavior.includes(c.behavior))
   if (active('usage')) out = out.filter(c => (c.usage || []).some(u => filters.usage.includes(u)))
   if (active('tech')) out = out.filter(c => (c.tech || []).some(t => filters.tech.includes(t)))
-  if (sort === 'name') out = [...out].sort((a,b) => a.name.localeCompare(b.name))
-  if (sort === 'newest') out = [...out].sort((a,b) => (b.addedAt || '').localeCompare(a.addedAt || ''))
-  if (sort === 'category') out = [...out].sort((a,b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name))
+  if (sort === 'name') out = [...out].sort((a, b) => a.name.localeCompare(b.name))
+  if (sort === 'newest') out = [...out].sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''))
+  if (sort === 'category') out = [...out].sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name))
   return out
 }
