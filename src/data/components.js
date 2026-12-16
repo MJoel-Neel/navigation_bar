@@ -62,6 +62,49 @@ import EcommerceHeaderSource from '../components/nav/EcommerceHeader.jsx?raw'
 import AuthHeader from '../components/nav/AuthHeader.jsx'
 import AuthHeaderSource from '../components/nav/AuthHeader.jsx?raw'
 
+
+import SearchFilterNavbar from '../components/nav/SearchFilterNavbar.jsx'
+import SearchFilterNavbarSource from '../components/nav/SearchFilterNavbar.jsx?raw'
+import NotificationHeader from '../components/nav/NotificationHeader.jsx'
+import NotificationHeaderSource from '../components/nav/NotificationHeader.jsx?raw'
+import UserProfileHeader from '../components/nav/UserProfileHeader.jsx'
+import UserProfileHeaderSource from '../components/nav/UserProfileHeader.jsx?raw'
+import AccountSwitcherHeader from '../components/nav/AccountSwitcherHeader.jsx'
+import AccountSwitcherHeaderSource from '../components/nav/AccountSwitcherHeader.jsx?raw'
+import LanguageSwitcherNavbar from '../components/nav/LanguageSwitcherNavbar.jsx'
+import LanguageSwitcherNavbarSource from '../components/nav/LanguageSwitcherNavbar.jsx?raw'
+import ThemeSwitcherNavbar from '../components/nav/ThemeSwitcherNavbar.jsx'
+import ThemeSwitcherNavbarSource from '../components/nav/ThemeSwitcherNavbar.jsx?raw'
+import CtaHeader from '../components/nav/CtaHeader.jsx'
+import CtaHeaderSource from '../components/nav/CtaHeader.jsx?raw'
+import NotificationProfileHeader from '../components/nav/NotificationProfileHeader.jsx'
+import NotificationProfileHeaderSource from '../components/nav/NotificationProfileHeader.jsx?raw'
+import SearchProfileHeader from '../components/nav/SearchProfileHeader.jsx'
+import SearchProfileHeaderSource from '../components/nav/SearchProfileHeader.jsx?raw'
+import SearchNotificationProfileHeader from '../components/nav/SearchNotificationProfileHeader.jsx'
+import SearchNotificationProfileHeaderSource from '../components/nav/SearchNotificationProfileHeader.jsx?raw'
+import MultiActionHeader from '../components/nav/MultiActionHeader.jsx'
+import MultiActionHeaderSource from '../components/nav/MultiActionHeader.jsx?raw'
+import CommandCenterHeader from '../components/nav/CommandCenterHeader.jsx'
+import CommandCenterHeaderSource from '../components/nav/CommandCenterHeader.jsx?raw'
+import StatusHeader from '../components/nav/StatusHeader.jsx'
+import StatusHeaderSource from '../components/nav/StatusHeader.jsx?raw'
+import CollaborationHeader from '../components/nav/CollaborationHeader.jsx'
+import CollaborationHeaderSource from '../components/nav/CollaborationHeader.jsx?raw'
+import WorkspaceHeader from '../components/nav/WorkspaceHeader.jsx'
+import WorkspaceHeaderSource from '../components/nav/WorkspaceHeader.jsx?raw'
+import ContextualActionBar from '../components/nav/ContextualActionBar.jsx'
+import ContextualActionBarSource from '../components/nav/ContextualActionBar.jsx?raw'
+import BreadcrumbHeader from '../components/nav/BreadcrumbHeader.jsx'
+import BreadcrumbHeaderSource from '../components/nav/BreadcrumbHeader.jsx?raw'
+import IconOnlyNavbar from '../components/nav/IconOnlyNavbar.jsx'
+import IconOnlyNavbarSource from '../components/nav/IconOnlyNavbar.jsx?raw'
+import SegmentedNavbar from '../components/nav/SegmentedNavbar.jsx'
+import SegmentedNavbarSource from '../components/nav/SegmentedNavbar.jsx?raw'
+import BorderlessNavbar from '../components/nav/BorderlessNavbar.jsx'
+import BorderlessNavbarSource from '../components/nav/BorderlessNavbar.jsx?raw'
+
+
 function entry(cfg) {
   return {
     status: 'published',
@@ -596,5 +639,225 @@ export const components = [
     thumbnailSection: 'saas',
     component: AuthHeader,
     source: AuthHeaderSource,
+  }),
+  entry({
+    id: 'search-filter-navbar',
+    name: 'Search + Filter Navbar',
+    description: 'Barre de recherche persistante et filtre déroulant (listbox) avec état actif.',
+    category: 'Header', subcategory: 'Search + Filter Navbar',
+    tags: ['search', 'filter', 'dropdown', 'listbox'],
+    style: 'Modern', position: 'Top', behavior: 'Click',
+    usage: ['Dashboard', 'Application Web'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'dashboard',
+    component: SearchFilterNavbar, source: SearchFilterNavbarSource,
+  }),
+  entry({
+    id: 'notification-header',
+    name: 'Notification Header',
+    description: 'Header avec cloche de notifications, badge non lues et panneau déroulant accessible.',
+    category: 'Header', subcategory: 'Notification Header',
+    tags: ['notifications', 'bell', 'badge', 'panel'],
+    style: 'Modern', position: 'Top', behavior: 'Click',
+    usage: ['Application Web', 'Social', 'Dashboard'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'social',
+    component: NotificationHeader, source: NotificationHeaderSource,
+  }),
+  entry({
+    id: 'user-profile-header',
+    name: 'User Profile Header',
+    description: 'Header avec avatar et menu utilisateur (profil, paramètres, déconnexion).',
+    category: 'Header', subcategory: 'User Profile Header',
+    tags: ['profile', 'avatar', 'dropdown', 'user-menu'],
+    style: 'Modern', position: 'Top', behavior: 'Click',
+    usage: ['Application Web', 'SaaS', 'Dashboard'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'saas',
+    component: UserProfileHeader, source: UserProfileHeaderSource,
+  }),
+  entry({
+    id: 'account-switcher-header',
+    name: 'Account Switcher Header',
+    description: 'Sélecteur de compte multi-profils avec initiales, email et option d’ajout.',
+    category: 'Header', subcategory: 'Account Switcher Header',
+    tags: ['accounts', 'switcher', 'multi-profile', 'listbox'],
+    style: 'Modern', position: 'Top', behavior: 'Click',
+    usage: ['SaaS', 'Dashboard', 'Application Web'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'dashboard',
+    component: AccountSwitcherHeader, source: AccountSwitcherHeaderSource,
+  }),
+  entry({
+    id: 'language-switcher-navbar',
+    name: 'Language Switcher Navbar',
+    description: 'Sélecteur de langue avec drapeaux et état actif, accessible au clavier.',
+    category: 'Navbar', subcategory: 'Top Navbar',
+    tags: ['language', 'i18n', 'switcher', 'listbox'],
+    style: 'Modern', position: 'Top', behavior: 'Click',
+    usage: ['SaaS', 'E-commerce', 'Business Website'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'hero',
+    component: LanguageSwitcherNavbar, source: LanguageSwitcherNavbarSource,
+  }),
+  entry({
+    id: 'theme-switcher-navbar',
+    name: 'Theme Switcher Navbar',
+    description: 'Bascule clair/sombre avec animation de rotation entre les icônes Soleil et Lune.',
+    category: 'Navbar', subcategory: 'Top Navbar',
+    tags: ['theme', 'dark', 'toggle', 'animation'],
+    style: 'Modern', position: 'Top', behavior: 'Click',
+    usage: ['Landing Page', 'Blog', 'SaaS'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'hero',
+    component: ThemeSwitcherNavbar, source: ThemeSwitcherNavbarSource,
+  }),
+  entry({
+    id: 'cta-header',
+    name: 'CTA Header',
+    description: 'Header focalisé sur un appel à l’action proéminent avec badge d’offre.',
+    category: 'Header', subcategory: 'CTA Header',
+    tags: ['cta', 'conversion', 'primary-action', 'badge'],
+    style: 'Gradient', position: 'Top', behavior: 'Static',
+    usage: ['Landing Page', 'SaaS'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'saas',
+    component: CtaHeader, source: CtaHeaderSource,
+  }),
+  entry({
+    id: 'notification-profile-header',
+    name: 'Notification + Profile Header',
+    description: 'Combinaison cloche de notifications et menu de profil avec panneaux exclusifs.',
+    category: 'Header', subcategory: 'Notification + Profile Header',
+    tags: ['notifications', 'profile', 'combined', 'panel'],
+    style: 'Modern', position: 'Top', behavior: 'Click',
+    usage: ['Dashboard', 'Application Web', 'SaaS'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'dashboard',
+    component: NotificationProfileHeader, source: NotificationProfileHeaderSource,
+  }),
+  entry({
+    id: 'search-profile-header',
+    name: 'Search + Profile Header',
+    description: 'Recherche centrale et menu de profil compact, idéal pour les espaces de travail.',
+    category: 'Header', subcategory: 'Search + Profile Header',
+    tags: ['search', 'profile', 'workspace', 'panel'],
+    style: 'Modern', position: 'Top', behavior: 'Click',
+    usage: ['Dashboard', 'Documentation', 'SaaS'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'docs',
+    component: SearchProfileHeader, source: SearchProfileHeaderSource,
+  }),
+  entry({
+    id: 'search-notification-profile-header',
+    name: 'Search + Notification + Profile Header',
+    description: 'Header complet combinant recherche, notifications et profil avec panneaux exclusifs.',
+    category: 'Header', subcategory: 'Search + Notification + Profile Header',
+    tags: ['search', 'notifications', 'profile', 'complete'],
+    style: 'Modern', position: 'Top', behavior: 'Click',
+    usage: ['Dashboard', 'SaaS', 'Application Web'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'dashboard',
+    component: SearchNotificationProfileHeader, source: SearchNotificationProfileHeaderSource,
+  }),
+  entry({
+    id: 'multi-action-header',
+    name: 'Multi-action Header',
+    description: 'Header à actions multiples : recherche, favoris, notifications, aide et CTA de création.',
+    category: 'Header', subcategory: 'Multi-action Header',
+    tags: ['actions', 'toolbar', 'dense', 'cta'],
+    style: 'Modern', position: 'Top', behavior: 'Static',
+    usage: ['Dashboard', 'Application Web', 'SaaS'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'crm',
+    component: MultiActionHeader, source: MultiActionHeaderSource,
+  }),
+  entry({
+    id: 'command-center-header',
+    name: 'Command Center Header',
+    description: 'Header avec palette de commandes (⌘K) : raccourci clavier, suggestions, focus auto.',
+    category: 'Header', subcategory: 'Command Center Header',
+    tags: ['command-palette', 'keyboard', '⌘k', 'search'],
+    style: 'Modern', position: 'Top', behavior: 'Command',
+    usage: ['Dashboard', 'Application Web', 'SaaS'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'dashboard',
+    component: CommandCenterHeader, source: CommandCenterHeaderSource,
+  }),
+  entry({
+    id: 'status-header',
+    name: 'Status Header',
+    description: 'Indicateur de santé (opérationnel / dégradé) et sélecteur d’environnement (prod / staging / dev).',
+    category: 'Header', subcategory: 'Status Header',
+    tags: ['status', 'environment', 'health', 'devops'],
+    style: 'Compact', position: 'Top', behavior: 'Click',
+    usage: ['Dashboard', 'Documentation'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'dashboard',
+    component: StatusHeader, source: StatusHeaderSource,
+  }),
+  entry({
+    id: 'collaboration-header',
+    name: 'Collaboration Header',
+    description: 'Header collaboratif : avatars empilés des utilisateurs en ligne, invitation et partage.',
+    category: 'Header', subcategory: 'Collaboration Header',
+    tags: ['collaboration', 'presence', 'avatars', 'share'],
+    style: 'Modern', position: 'Top', behavior: 'Static',
+    usage: ['Application Web', 'SaaS'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'social',
+    component: CollaborationHeader, source: CollaborationHeaderSource,
+  }),
+  entry({
+    id: 'workspace-header',
+    name: 'Workspace Header',
+    description: 'Sélecteur d’espace + sélecteur de projet + navigation, avec panneaux exclusifs et checkmarks.',
+    category: 'Header', subcategory: 'Workspace Header',
+    tags: ['workspace', 'project', 'switcher', 'breadcrumb'],
+    style: 'Modern', position: 'Top', behavior: 'Click',
+    usage: ['SaaS', 'Dashboard', 'Application Web'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'dashboard',
+    component: WorkspaceHeader, source: WorkspaceHeaderSource,
+  }),
+  entry({
+    id: 'contextual-action-bar',
+    name: 'Contextual Action Bar',
+    description: 'Barre d’actions contextuelle pour éléments sélectionnés : déplacer, archiver, exporter, supprimer.',
+    category: 'Header', subcategory: 'Contextual Action Bar',
+    tags: ['selection', 'actions', 'contextual', 'bulk'],
+    style: 'Modern', position: 'Top', behavior: 'Selection',
+    usage: ['Dashboard', 'Application Web', 'CRM'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'crm',
+    component: ContextualActionBar, source: ContextualActionBarSource,
+  }),
+  entry({
+    id: 'breadcrumb-header',
+    name: 'Breadcrumb Header',
+    description: 'Fil d’Ariane dans l’en-tête avec actions (éditer, partager, options) et troncature propre.',
+    category: 'Header', subcategory: 'Breadcrumb Header',
+    tags: ['breadcrumb', 'actions', 'contextual', 'file'],
+    style: 'Minimal', position: 'Top', behavior: 'Static',
+    usage: ['Dashboard', 'Documentation', 'Application Web'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'docs',
+    component: BreadcrumbHeader, source: BreadcrumbHeaderSource,
+  }),
+  entry({
+    id: 'icon-only-navbar',
+    name: 'Icon-only Navbar',
+    description: 'Navigation compacte à icônes uniquement, avec tooltips et badge de notifications.',
+    category: 'Navbar', subcategory: 'Icon-only Navbar',
+    tags: ['icons', 'compact', 'tooltip', 'minimal'],
+    style: 'Minimal', position: 'Top', behavior: 'Static',
+    usage: ['Application Web', 'Mobile Application'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'docs',
+    component: IconOnlyNavbar, source: IconOnlyNavbarSource,
+  }),
+  entry({
+    id: 'segmented-navbar',
+    name: 'Segmented Navbar',
+    description: 'Contrôle segmenté (style iOS) avec indicateur actif et transition de fond.',
+    category: 'Navbar', subcategory: 'Segmented Navbar',
+    tags: ['segmented', 'tabs', 'ios', 'control'],
+    style: 'Modern', position: 'Top', behavior: 'Click',
+    usage: ['Application Web', 'Dashboard'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'saas',
+    component: SegmentedNavbar, source: SegmentedNavbarSource,
+  }),
+  entry({
+    id: 'borderless-navbar',
+    name: 'Borderless Navbar',
+    description: 'Navbar sans bordures ni séparateur de fond : typographie et espacements seulement.',
+    category: 'Navbar', subcategory: 'Borderless Navbar',
+    tags: ['borderless', 'minimal', 'flat', 'airy'],
+    style: 'Minimal', position: 'Top', behavior: 'Dropdown',
+    usage: ['Portfolio', 'Landing Page', 'Blog'],
+    demoLayout: 'top', demoOverlay: false, thumbnailSection: 'hero',
+    component: BorderlessNavbar, source: BorderlessNavbarSource,
   }),
 ]
