@@ -104,6 +104,48 @@ import SegmentedNavbarSource from '../components/nav/SegmentedNavbar.jsx?raw'
 import BorderlessNavbar from '../components/nav/BorderlessNavbar.jsx'
 import BorderlessNavbarSource from '../components/nav/BorderlessNavbar.jsx?raw'
 
+import HoverNavigationNavbar from '../components/nav/HoverNavigationNavbar.jsx'
+import HoverNavigationNavbarSource from '../components/nav/HoverNavigationNavbar.jsx?raw'
+import AccordionNavigation from '../components/nav/AccordionNavigation.jsx'
+import AccordionNavigationSource from '../components/nav/AccordionNavigation.jsx?raw'
+import NestedNavigation from '../components/nav/NestedNavigation.jsx'
+import NestedNavigationSource from '../components/nav/NestedNavigation.jsx?raw'
+import MultiLevelDropdown from '../components/nav/MultiLevelDropdown.jsx'
+import MultiLevelDropdownSource from '../components/nav/MultiLevelDropdown.jsx?raw'
+import ContextMenuNavigation from '../components/nav/ContextMenuNavigation.jsx'
+import ContextMenuNavigationSource from '../components/nav/ContextMenuNavigation.jsx?raw'
+import FullScreenMenu from '../components/nav/FullScreenMenu.jsx'
+import FullScreenMenuSource from '../components/nav/FullScreenMenu.jsx?raw'
+import HamburgerNavigation from '../components/nav/HamburgerNavigation.jsx'
+import HamburgerNavigationSource from '../components/nav/HamburgerNavigation.jsx?raw'
+import RadialNavigation from '../components/nav/RadialNavigation.jsx'
+import RadialNavigationSource from '../components/nav/RadialNavigation.jsx?raw'
+import CircularNavigation from '../components/nav/CircularNavigation.jsx'
+import CircularNavigationSource from '../components/nav/CircularNavigation.jsx?raw'
+import SwipeNavigationTabs from '../components/nav/SwipeNavigationTabs.jsx'
+import SwipeNavigationTabsSource from '../components/nav/SwipeNavigationTabs.jsx?raw'
+
+import SidebarTopbarBreadcrumb from '../components/nav/SidebarTopbarBreadcrumb.jsx'
+import SidebarTopbarBreadcrumbSource from '../components/nav/SidebarTopbarBreadcrumb.jsx?raw'
+import FloatingNavbarSearchProfile from '../components/nav/FloatingNavbarSearchProfile.jsx'
+import FloatingNavbarSearchProfileSource from '../components/nav/FloatingNavbarSearchProfile.jsx?raw'
+import CollapsibleSidebarTopbar from '../components/nav/CollapsibleSidebarTopbar.jsx'
+import CollapsibleSidebarTopbarSource from '../components/nav/CollapsibleSidebarTopbar.jsx?raw'
+import DualSidebarTopbar from '../components/nav/DualSidebarTopbar.jsx'
+import DualSidebarTopbarSource from '../components/nav/DualSidebarTopbar.jsx?raw'
+import TopbarMegaMenuCta from '../components/nav/TopbarMegaMenuCta.jsx'
+import TopbarMegaMenuCtaSource from '../components/nav/TopbarMegaMenuCta.jsx?raw'
+import TopHeaderBottomTabBar from '../components/nav/TopHeaderBottomTabBar.jsx'
+import TopHeaderBottomTabBarSource from '../components/nav/TopHeaderBottomTabBar.jsx?raw'
+import TopbarSecondaryNav from '../components/nav/TopbarSecondaryNav.jsx'
+import TopbarSecondaryNavSource from '../components/nav/TopbarSecondaryNav.jsx?raw'
+import SidebarHorizontalTabs from '../components/nav/SidebarHorizontalTabs.jsx'
+import SidebarHorizontalTabsSource from '../components/nav/SidebarHorizontalTabs.jsx?raw'
+import IconRailExpandableSidebar from '../components/nav/IconRailExpandableSidebar.jsx'
+import IconRailExpandableSidebarSource from '../components/nav/IconRailExpandableSidebar.jsx?raw'
+import HeaderNavigationDrawer from '../components/nav/HeaderNavigationDrawer.jsx'
+import HeaderNavigationDrawerSource from '../components/nav/HeaderNavigationDrawer.jsx?raw'
+
 
 function entry(cfg) {
   return {
@@ -124,7 +166,6 @@ function entry(cfg) {
 }
 
 export const components = [
-  // ─── Lot initial (10) ───────────────────────────────────────────────
   entry({
     id: 'minimal-navbar',
     name: 'Minimal Navbar',
@@ -860,4 +901,227 @@ export const components = [
     demoLayout: 'top', demoOverlay: false, thumbnailSection: 'hero',
     component: BorderlessNavbar, source: BorderlessNavbarSource,
   }),
+  // ─── Lot D. Comportement (10) ─────────────────────────────────────────
+entry({
+  id: 'hover-navigation-navbar',
+  name: 'Hover Navigation Navbar',
+  description: 'Menus déroulants ouverts au survol (CSS pur, support focus-within) sur desktop, hamburger en mobile.',
+  category: 'Navigation Menu', subcategory: 'Hover Navigation',
+  tags: ['hover', 'dropdown', 'css-only', 'accessible'],
+  style: 'Modern', position: 'Top', behavior: 'Hover',
+  usage: ['Landing Page', 'SaaS', 'Business Website'],
+  demoLayout: 'top', demoOverlay: false, thumbnailSection: 'hero',
+  component: HoverNavigationNavbar, source: HoverNavigationNavbarSource,
+}),
+entry({
+  id: 'accordion-navigation',
+  name: 'Accordion Navigation',
+  description: 'Navigation latérale en accordéon : sections qui se déplient une à la fois, avec icônes.',
+  category: 'Sidebar', subcategory: 'Accordion Navigation',
+  tags: ['accordion', 'sidebar', 'collapsible', 'sections'],
+  style: 'Modern', position: 'Left', behavior: 'Accordion',
+  usage: ['Dashboard', 'Application Web'],
+  demoLayout: 'sidebar', demoOverlay: false, thumbnailSection: 'dashboard',
+  component: AccordionNavigation, source: AccordionNavigationSource,
+}),
+entry({
+  id: 'nested-navigation',
+  name: 'Nested Navigation',
+  description: 'Arborescence imbriquée multi-niveaux avec expand/collapse récursif et indentation progressive.',
+  category: 'Sidebar', subcategory: 'Nested Navigation',
+  tags: ['nested', 'tree', 'multi-level', 'sidebar'],
+  style: 'Modern', position: 'Left', behavior: 'Nested',
+  usage: ['Dashboard', 'Documentation'],
+  demoLayout: 'sidebar', demoOverlay: false, thumbnailSection: 'docs',
+  component: NestedNavigation, source: NestedNavigationSource,
+}),
+entry({
+  id: 'multi-level-dropdown',
+  name: 'Multi-level Dropdown',
+  description: 'Menu à trois niveaux : premier niveau, sous-menu, sous-sous-menu, ouvert au clic avec échappement.',
+  category: 'Dropdown Menu', subcategory: 'Multi-level Navigation',
+  tags: ['multi-level', 'dropdown', 'nested', 'click'],
+  style: 'Modern', position: 'Top', behavior: 'Click',
+  usage: ['Business Website', 'Documentation'],
+  demoLayout: 'top', demoOverlay: false, thumbnailSection: 'hero',
+  component: MultiLevelDropdown, source: MultiLevelDropdownSource,
+}),
+entry({
+  id: 'context-menu-navigation',
+  name: 'Context Menu Navigation',
+  description: 'Menu contextuel de navigation déclenché par clic droit, positionné au curseur, avec raccourcis.',
+  category: 'Navigation Menu', subcategory: 'Context Menu Navigation',
+  tags: ['context-menu', 'right-click', 'shortcuts', 'floating'],
+  style: 'Modern', position: 'Floating', behavior: 'Context',
+  usage: ['Application Web', 'Dashboard'],
+  demoLayout: 'top', demoOverlay: false, thumbnailSection: 'docs',
+  component: ContextMenuNavigation, source: ContextMenuNavigationSource,
+}),
+entry({
+  id: 'full-screen-menu',
+  name: 'Full-screen Menu',
+  description: 'Menu plein écran avec typographie éditoriale, numérotation et fermeture Échap.',
+  category: 'Full-screen Navigation', subcategory: 'Full-screen Menu',
+  tags: ['fullscreen', 'overlay', 'editorial', 'modal'],
+  style: 'Modern', position: 'Overlay', behavior: 'Modal',
+  usage: ['Portfolio', 'Landing Page', 'Blog'],
+  demoLayout: 'top', demoOverlay: false, thumbnailSection: 'portfolio',
+  component: FullScreenMenu, source: FullScreenMenuSource,
+}),
+entry({
+  id: 'hamburger-navigation',
+  name: 'Hamburger Navigation',
+  description: 'Bouton hamburger pur (sans logo ni liens visibles) qui ouvre un drawer latéral avec overlay.',
+  category: 'Mobile Navigation', subcategory: 'Hamburger Navigation',
+  tags: ['hamburger', 'drawer', 'minimal', 'overlay'],
+  style: 'Minimal', position: 'Top', behavior: 'Drawer',
+  usage: ['Mobile Application', 'Portfolio'],
+  demoLayout: 'top', demoOverlay: false, thumbnailSection: 'hero',
+  component: HamburgerNavigation, source: HamburgerNavigationSource,
+}),
+entry({
+  id: 'radial-navigation',
+  name: 'Radial Navigation',
+  description: 'Menu radial : bouton central qui fait rayonner 5 actions en éventail vers le haut.',
+  category: 'Floating Navigation', subcategory: 'Radial Navigation',
+  tags: ['radial', 'fab', 'fan-out', 'floating'],
+  style: 'Modern', position: 'Floating', behavior: 'Radial',
+  usage: ['Mobile Application', 'Application Web'],
+  demoLayout: 'floating-fab', demoOverlay: true, thumbnailSection: 'dashboard',
+  component: RadialNavigation, source: RadialNavigationSource,
+}),
+entry({
+  id: 'circular-navigation',
+  name: 'Circular Navigation',
+  description: 'Navigation circulaire : 6 boutons disposés autour d’un logo central, avec indicateur actif.',
+  category: 'Floating Navigation', subcategory: 'Circular Navigation',
+  tags: ['circular', 'ring', 'radial-menu', 'floating'],
+  style: 'Modern', position: 'Floating', behavior: 'Circular',
+  usage: ['Portfolio', 'Application Web'],
+  demoLayout: 'floating-fab', demoOverlay: true, thumbnailSection: 'dashboard',
+  component: CircularNavigation, source: CircularNavigationSource,
+}),
+entry({
+  id: 'swipe-navigation-tabs',
+  name: 'Swipe Navigation Tabs',
+  description: 'Onglets de navigation avec geste swipe (pointer events) et indicateur de progression.',
+  category: 'Tab Navigation', subcategory: 'Swipe Navigation',
+  tags: ['tabs', 'swipe', 'touch', 'pointer'],
+  style: 'Modern', position: 'Top', behavior: 'Swipe',
+  usage: ['Mobile Application', 'Application Web'],
+  demoLayout: 'top', demoOverlay: false, thumbnailSection: 'dashboard',
+  component: SwipeNavigationTabs, source: SwipeNavigationTabsSource,
+}),
+
+// ─── Lot H. Combinaisons avancées (10) ────────────────────────────────
+entry({
+  id: 'sidebar-topbar-breadcrumb',
+  name: 'Sidebar + Topbar + Breadcrumb',
+  description: 'Sidebar + topbar avec fil d’Ariane et avatar, contenu scrollable. Sidebar compacte en mobile.',
+  category: 'Dashboard Navigation', subcategory: 'Sidebar + Topbar + Breadcrumb',
+  tags: ['sidebar', 'topbar', 'breadcrumb', 'shell'],
+  style: 'Modern', position: 'Left', behavior: 'Nested',
+  usage: ['Dashboard', 'Application Web', 'SaaS'],
+  demoLayout: 'shell', demoOverlay: false, thumbnailSection: 'dashboard',
+  component: SidebarTopbarBreadcrumb, source: SidebarTopbarBreadcrumbSource,
+}),
+entry({
+  id: 'floating-navbar-search-profile',
+  name: 'Floating Navbar + Search + Profile',
+  description: 'Navbar flottante en pilule avec recherche intégrée et menu de profil.',
+  category: 'Floating Navigation', subcategory: 'Floating Navbar + Search + Profile',
+  tags: ['floating', 'pill', 'search', 'profile'],
+  style: 'Glassmorphism', position: 'Floating', behavior: 'Click',
+  usage: ['SaaS', 'Application Web'],
+  demoLayout: 'floating-top', demoOverlay: true, thumbnailSection: 'saas',
+  component: FloatingNavbarSearchProfile, source: FloatingNavbarSearchProfileSource,
+}),
+entry({
+  id: 'collapsible-sidebar-topbar',
+  name: 'Collapsible Sidebar + Topbar',
+  description: 'Sidebar repliable + topbar sticky avec titre de page, notifications et avatar.',
+  category: 'Dashboard Navigation', subcategory: 'Collapsible Sidebar + Topbar',
+  tags: ['sidebar', 'collapsible', 'topbar', 'shell'],
+  style: 'Modern', position: 'Left', behavior: 'Collapsible',
+  usage: ['Dashboard', 'SaaS', 'Application Web'],
+  demoLayout: 'shell', demoOverlay: false, thumbnailSection: 'dashboard',
+  component: CollapsibleSidebarTopbar, source: CollapsibleSidebarTopbarSource,
+}),
+entry({
+  id: 'dual-sidebar-topbar',
+  name: 'Dual Sidebar + Topbar',
+  description: 'Rail d’icônes + panneau secondaire + topbar + contenu : architecture de tableau de bord complète.',
+  category: 'Dashboard Navigation', subcategory: 'Dual Sidebar + Topbar',
+  tags: ['dual-sidebar', 'rail', 'topbar', 'shell'],
+  style: 'Modern', position: 'Left', behavior: 'Nested',
+  usage: ['Dashboard', 'SaaS'],
+  demoLayout: 'shell', demoOverlay: false, thumbnailSection: 'dashboard',
+  component: DualSidebarTopbar, source: DualSidebarTopbarSource,
+}),
+entry({
+  id: 'topbar-mega-menu-cta',
+  name: 'Topbar + Mega Menu + CTA',
+  description: 'Topbar avec mega-menu 3 colonnes + carte CTA intégrée et bouton primary.',
+  category: 'Mega Menu', subcategory: 'Topbar + Mega Menu + CTA',
+  tags: ['mega-menu', 'topbar', 'cta', 'featured-card'],
+  style: 'Gradient', position: 'Top', behavior: 'Click',
+  usage: ['SaaS', 'Business Website', 'E-commerce'],
+  demoLayout: 'top', demoOverlay: false, thumbnailSection: 'saas',
+  component: TopbarMegaMenuCta, source: TopbarMegaMenuCtaSource,
+}),
+entry({
+  id: 'top-header-bottom-tab-bar',
+  name: 'Top Header + Bottom Tab Bar',
+  description: 'Header supérieur (logo, notifications) + barre d’onglets inférieure fixe : app shell mobile.',
+  category: 'Mobile Navigation', subcategory: 'Top Header + Bottom Tab Bar',
+  tags: ['mobile', 'top-header', 'bottom-tab', 'shell'],
+  style: 'Modern', position: 'Bottom', behavior: 'Click',
+  usage: ['Mobile Application', 'Application Web'],
+  demoLayout: 'shell', demoOverlay: false, thumbnailSection: 'ecommerce',
+  component: TopHeaderBottomTabBar, source: TopHeaderBottomTabBarSource,
+}),
+entry({
+  id: 'topbar-secondary-nav',
+  name: 'Topbar + Secondary Navigation',
+  description: 'Topbar principale + rangée secondaire d’onglets contextuels, défilement horizontal.',
+  category: 'Header', subcategory: 'Topbar + Secondary Navigation',
+  tags: ['topbar', 'secondary', 'tabs', 'shell'],
+  style: 'Modern', position: 'Top', behavior: 'Click',
+  usage: ['Documentation', 'SaaS', 'E-commerce'],
+  demoLayout: 'shell', demoOverlay: false, thumbnailSection: 'docs',
+  component: TopbarSecondaryNav, source: TopbarSecondaryNavSource,
+}),
+entry({
+  id: 'sidebar-horizontal-tabs',
+  name: 'Sidebar + Horizontal Tabs',
+  description: 'Sidebar + onglets horizontaux en haut du contenu : combinaison navigation verticale/horizontale.',
+  category: 'Dashboard Navigation', subcategory: 'Sidebar + Horizontal Tabs',
+  tags: ['sidebar', 'tabs', 'horizontal', 'shell'],
+  style: 'Modern', position: 'Left', behavior: 'Click',
+  usage: ['Dashboard', 'Application Web'],
+  demoLayout: 'shell', demoOverlay: false, thumbnailSection: 'dashboard',
+  component: SidebarHorizontalTabs, source: SidebarHorizontalTabsSource,
+}),
+entry({
+  id: 'icon-rail-expandable-sidebar',
+  name: 'Icon Rail + Expandable Sidebar',
+  description: 'Rail d’icônes + panneau secondaire qui se replie/déplie à côté, contenu scrollable.',
+  category: 'Dashboard Navigation', subcategory: 'Icon Rail + Expandable Sidebar',
+  tags: ['icon-rail', 'expandable', 'sidebar', 'shell'],
+  style: 'Modern', position: 'Left', behavior: 'Collapsible',
+  usage: ['Dashboard', 'SaaS'],
+  demoLayout: 'shell', demoOverlay: false, thumbnailSection: 'dashboard',
+  component: IconRailExpandableSidebar, source: IconRailExpandableSidebarSource,
+}),
+entry({
+  id: 'header-navigation-drawer',
+  name: 'Header + Navigation Drawer',
+  description: 'Header avec bouton menu qui ouvre un drawer latéral droit avec overlay et fermeture Échap.',
+  category: 'Header', subcategory: 'Header + Navigation Drawer',
+  tags: ['drawer', 'header', 'overlay', 'side-panel'],
+  style: 'Modern', position: 'Top', behavior: 'Drawer',
+  usage: ['Application Web', 'SaaS', 'Landing Page'],
+  demoLayout: 'top', demoOverlay: false, thumbnailSection: 'hero',
+  component: HeaderNavigationDrawer, source: HeaderNavigationDrawerSource,
+}),
 ]

@@ -591,6 +591,18 @@ export default function DemoStage({
     )
   }
 
+  if (layout === 'shell') {
+  return (
+    <div className={rootClass}>
+      {Component ? (
+        <Component>{renderContent()}</Component>
+      ) : (
+        scrollable(renderContent())
+      )}
+    </div>
+  )
+}
+
   if (layout === 'bottom') {
     return (
       <div className={`${rootClass} flex flex-col`}>
