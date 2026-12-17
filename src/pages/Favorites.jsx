@@ -1,30 +1,71 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Heart, Library } from 'lucide-react'
 import { components } from '../data/components.js'
 import { getFavorites } from '../lib/favorites.js'
 import ComponentCard from '../components/ComponentCard.jsx'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
 
 export default function Favorites() {
   const [ids, setIds] = useState(getFavorites())
+
   useEffect(() => {
     const on = () => setIds(getFavorites())
     window.addEventListener('navkit:favorites-changed', on)
     return () => window.removeEventListener('navkit:favorites-changed', on)
   }, [])
+
   const items = components.filter(c => ids.includes(c.id))
+
   return (
-    <div>
-      <h1 className="text-3xl font-bold text-slate-900 mb-2">Favoris</h1>
-      <p className="text-slate-600 mb-8">Les composants que vous avez enregistrés.</p>
+    <div className="space-y-6">
+      <header>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          Favoris
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground sm:text-base">
+          Les composants que vous avez enregistrés.
+        </p>
+      </header>
+
       {items.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-slate-300 rounded-xl bg-white">
-          <p className="text-slate-700">Vous n’avez encore aucun favori.</p>
-          <Link to="/explore" className="mt-3 inline-block px-4 py-2 rounded-lg bg-slate-900 text-white text-sm">Explorer la bibliothèque</Link>
-        </div>
+        <Card className="border-dashed border-border bg-card text-card-foreground">
+          <CardContent className="flex flex-col items-center justify-center gap-4 py-14 text-center sm:py-16">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
+              <Heart className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-base font-medium text-card-foreground">
+                Vous n’avez encore aucun favori.
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Cliquez sur le cœur d’une carte pour l’enregistrer ici.
+              </p>
+            </div>
+            <Link
+              to="/explore"
+              className={cn(buttonVariants({ variant: 'default' }))}
+            >
+              <Library className="mr-1.5 h-4 w-4" />
+              Explorer la bibliothèque
+            </Link>
+          </CardContent>
+        </Card>
       ) : (
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {items.map(c => <li key={c.id}><ComponentCard component={c} /></li>)}
-        </ul>
+        <>
+          <p className="text-sm text-muted-foreground" role="status">
+            {items.length} composant{items.length > 1 ? 's' : ''} enregistré{items.length > 1 ? 's' : ''}
+          </p>
+          <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+            {items.map(c => (
+              <li key={c.id} className="min-w-0">
+                <ComponentCard component={c} />
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   )
