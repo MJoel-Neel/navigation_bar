@@ -208,6 +208,86 @@ import SwipeableTabNavSource from '../components/nav/SwipeableTabNav.jsx?raw'
 import AdaptiveNavigation from '../components/nav/AdaptiveNavigation.jsx'
 import AdaptiveNavigationSource from '../components/nav/AdaptiveNavigation.jsx?raw'
 
+
+import CenteredNavbar from '../components/nav/CenteredNavbar.jsx'
+import CenteredNavbarSource from '../components/nav/CenteredNavbar.jsx?raw'
+import StickyNavbar from '../components/nav/StickyNavbar.jsx'
+import StickyNavbarSource from '../components/nav/StickyNavbar.jsx?raw'
+import FixedNavbar from '../components/nav/FixedNavbar.jsx'
+import FixedNavbarSource from '../components/nav/FixedNavbar.jsx?raw'
+import StaticNavbar from '../components/nav/StaticNavbar.jsx'
+import StaticNavbarSource from '../components/nav/StaticNavbar.jsx?raw'
+
+import FrostedGlassNavbar from '../components/nav/FrostedGlassNavbar.jsx'
+import FrostedGlassNavbarSource from '../components/nav/FrostedGlassNavbar.jsx?raw'
+import NeumorphicNavbar from '../components/nav/NeumorphicNavbar.jsx'
+import NeumorphicNavbarSource from '../components/nav/NeumorphicNavbar.jsx?raw'
+import FlatNavbar from '../components/nav/FlatNavbar.jsx'
+import FlatNavbarSource from '../components/nav/FlatNavbar.jsx?raw'
+import SkeuomorphicNavbar from '../components/nav/SkeuomorphicNavbar.jsx'
+import SkeuomorphicNavbarSource from '../components/nav/SkeuomorphicNavbar.jsx?raw'
+import TransparentBlurNavbar from '../components/nav/TransparentBlurNavbar.jsx'
+import TransparentBlurNavbarSource from '../components/nav/TransparentBlurNavbar.jsx?raw'
+import ShadowNavbar from '../components/nav/ShadowNavbar.jsx'
+import ShadowNavbarSource from '../components/nav/ShadowNavbar.jsx?raw'
+import ElevatedNavbar from '../components/nav/ElevatedNavbar.jsx'
+import ElevatedNavbarSource from '../components/nav/ElevatedNavbar.jsx?raw'
+import GradientBorderNavbar from '../components/nav/GradientBorderNavbar.jsx'
+import GradientBorderNavbarSource from '../components/nav/GradientBorderNavbar.jsx?raw'
+import MonochromeNavbar from '../components/nav/MonochromeNavbar.jsx'
+import MonochromeNavbarSource from '../components/nav/MonochromeNavbar.jsx?raw'
+import EditorialNavbar from '../components/nav/EditorialNavbar.jsx'
+import EditorialNavbarSource from '../components/nav/EditorialNavbar.jsx?raw'
+import TypographyNavbar from '../components/nav/TypographyNavbar.jsx'
+import TypographyNavbarSource from '../components/nav/TypographyNavbar.jsx?raw'
+import TextOnlyNavbar from '../components/nav/TextOnlyNavbar.jsx'
+import TextOnlyNavbarSource from '../components/nav/TextOnlyNavbar.jsx?raw'
+import IconTextNavbar from '../components/nav/IconTextNavbar.jsx'
+import IconTextNavbarSource from '../components/nav/IconTextNavbar.jsx?raw'
+
+import ContextualNavigation from '../components/nav/ContextualNavigation.jsx'
+import ContextualNavigationSource from '../components/nav/ContextualNavigation.jsx?raw'
+import ProgressiveNavigation from '../components/nav/ProgressiveNavigation.jsx'
+import ProgressiveNavigationSource from '../components/nav/ProgressiveNavigation.jsx?raw'
+import SmartNavigation from '../components/nav/SmartNavigation.jsx'
+import SmartNavigationSource from '../components/nav/SmartNavigation.jsx?raw'
+
+import PrimarySecondarySidebar from '../components/nav/PrimarySecondarySidebar.jsx'
+import PrimarySecondarySidebarSource from '../components/nav/PrimarySecondarySidebar.jsx?raw'
+import SidebarBottomNavigation from '../components/nav/SidebarBottomNavigation.jsx'
+import SidebarBottomNavigationSource from '../components/nav/SidebarBottomNavigation.jsx?raw'
+import SidebarContextualNavigation from '../components/nav/SidebarContextualNavigation.jsx'
+import SidebarContextualNavigationSource from '../components/nav/SidebarContextualNavigation.jsx?raw'
+import OrganizationSwitcherHeader from '../components/nav/OrganizationSwitcherHeader.jsx'
+import OrganizationSwitcherHeaderSource from '../components/nav/OrganizationSwitcherHeader.jsx?raw'
+import ProjectBasedNavigation from '../components/nav/ProjectBasedNavigation.jsx'
+import ProjectBasedNavigationSource from '../components/nav/ProjectBasedNavigation.jsx?raw'
+import ResourceNavigation from '../components/nav/ResourceNavigation.jsx'
+import ResourceNavigationSource from '../components/nav/ResourceNavigation.jsx?raw'
+
+import TabletCollapsibleNavigation from '../components/nav/TabletCollapsibleNavigation.jsx'
+import TabletCollapsibleNavigationSource from '../components/nav/TabletCollapsibleNavigation.jsx?raw'
+import HybridNavigation from '../components/nav/HybridNavigation.jsx'
+import HybridNavigationSource from '../components/nav/HybridNavigation.jsx?raw'
+
+import SidebarTopbarProfile from '../components/nav/SidebarTopbarProfile.jsx'
+import SidebarTopbarProfileSource from '../components/nav/SidebarTopbarProfile.jsx?raw'
+import TransparentStickyHeaderCta from '../components/nav/TransparentStickyHeaderCta.jsx'
+import TransparentStickyHeaderCtaSource from '../components/nav/TransparentStickyHeaderCta.jsx?raw'
+import SidebarBreadcrumbContextualActions from '../components/nav/SidebarBreadcrumbContextualActions.jsx'
+import SidebarBreadcrumbContextualActionsSource from '../components/nav/SidebarBreadcrumbContextualActions.jsx?raw'
+import MultiLevelSidebarTopbar from '../components/nav/MultiLevelSidebarTopbar.jsx'
+import MultiLevelSidebarTopbarSource from '../components/nav/MultiLevelSidebarTopbar.jsx?raw'
+import FloatingSidebarFloatingTopbar from '../components/nav/FloatingSidebarFloatingTopbar.jsx'
+import FloatingSidebarFloatingTopbarSource from '../components/nav/FloatingSidebarFloatingTopbar.jsx?raw'
+import SearchCentricHeaderSidebar from '../components/nav/SearchCentricHeaderSidebar.jsx'
+import SearchCentricHeaderSidebarSource from '../components/nav/SearchCentricHeaderSidebar.jsx?raw'
+import WorkspaceHeaderProjectNavigation from '../components/nav/WorkspaceHeaderProjectNavigation.jsx'
+import WorkspaceHeaderProjectNavigationSource from '../components/nav/WorkspaceHeaderProjectNavigation.jsx?raw'
+import HeaderSecondaryToolbar from '../components/nav/HeaderSecondaryToolbar.jsx'
+import HeaderSecondaryToolbarSource from '../components/nav/HeaderSecondaryToolbar.jsx?raw'
+
+
 function entry(cfg) {
   return {
     status: 'published',
@@ -1215,4 +1295,51 @@ export const components = [
   entry({ id: 'progressive-collapse-nav', name: 'Progressive Collapse Navigation', description: 'Les liens apparaissent un par un à mesure que le conteneur s’élargit ; hamburger sinon.', category: 'Navbar', subcategory: 'Progressive Collapse Navigation', tags: ['progressive', 'collapse', 'breakpoints'], style: 'Modern', position: 'Top', behavior: 'Dropdown', usage: ['SaaS', 'Business Website'], demoLayout: 'top', thumbnailSection: 'hero', component: ProgressiveCollapseNav, source: ProgressiveCollapseNavSource }),
   entry({ id: 'swipeable-tab-nav', name: 'Swipeable Tab Navigation', description: 'Onglets avec geste swipe (pointer events) et indicateurs de position en points.', category: 'Tab Navigation', subcategory: 'Swipeable Tab Navigation', tags: ['tabs', 'swipe', 'touch', 'pointer'], style: 'Modern', position: 'Top', behavior: 'Swipe', usage: ['Mobile Application', 'Application Web'], demoLayout: 'top', thumbnailSection: 'social', component: SwipeableTabNav, source: SwipeableTabNavSource }),
   entry({ id: 'adaptive-navigation', name: 'Adaptive Navigation', description: 'Navigation qui change complètement de structure : liens icônes sur desktop, barre compacte + hamburger en mobile.', category: 'Navbar', subcategory: 'Adaptive Navigation', tags: ['adaptive', 'responsive', 'container-query'], style: 'Modern', position: 'Top', behavior: 'Dropdown', usage: ['SaaS', 'Application Web'], demoLayout: 'top', thumbnailSection: 'saas', component: AdaptiveNavigation, source: AdaptiveNavigationSource }),
+// A. Positionnement
+entry({ id: 'centered-navbar', name: 'Centered Navbar', description: 'Navbar avec logo centré et liens répartis à gauche/droite.', category: 'Navbar', subcategory: 'Centered Navbar', tags: ['centered', 'split', 'logo'], style: 'Modern', position: 'Top', behavior: 'Dropdown', usage: ['Landing Page', 'Business Website'], demoLayout: 'top', thumbnailSection: 'hero', component: CenteredNavbar, source: CenteredNavbarSource }),
+entry({ id: 'sticky-navbar', name: 'Sticky Navbar', description: 'Navbar générique sticky top-0 qui reste visible au scroll.', category: 'Navbar', subcategory: 'Sticky Navbar', tags: ['sticky', 'scroll', 'top'], style: 'Modern', position: 'Sticky', behavior: 'Dropdown', usage: ['Landing Page', 'SaaS'], demoLayout: 'scroll-top', thumbnailSection: 'long', component: StickyNavbar, source: StickyNavbarSource }),
+entry({ id: 'fixed-navbar', name: 'Fixed Navbar', description: 'Barre fixe sombre type application, toujours visible en haut de la fenêtre.', category: 'Navbar', subcategory: 'Fixed Navbar', tags: ['fixed', 'dark', 'application'], style: 'Dark', position: 'Fixed', behavior: 'Dropdown', usage: ['Application Web', 'Dashboard'], demoLayout: 'scroll-top', thumbnailSection: 'long', component: FixedNavbar, source: FixedNavbarSource }),
+entry({ id: 'static-navbar', name: 'Static Navbar', description: 'Navbar statique discrète (fond muted) qui défile avec le contenu.', category: 'Navbar', subcategory: 'Static Navbar', tags: ['static', 'muted', 'subtle'], style: 'Minimal', position: 'Static', behavior: 'Dropdown', usage: ['Blog', 'Documentation'], demoLayout: 'top', thumbnailSection: 'blog', component: StaticNavbar, source: StaticNavbarSource }),
+
+// B. Apparence
+entry({ id: 'frosted-glass-navbar', name: 'Frosted Glass Navbar', description: 'Navbar givrée très floutée (backdrop-blur-2xl + saturation) avec fond translucide.', category: 'Navbar', subcategory: 'Frosted Glass Navbar', tags: ['frosted', 'blur', 'translucent'], style: 'Glassmorphism', position: 'Top', behavior: 'Dropdown', usage: ['Landing Page', 'Portfolio'], demoLayout: 'hero-overlay', demoOverlay: true, thumbnailSection: 'hero-dark', component: FrostedGlassNavbar, source: FrostedGlassNavbarSource }),
+entry({ id: 'neumorphic-navbar', name: 'Neumorphic Navbar', description: 'Navbar neumorphique avec ombres internes/externes douces, effet « sculpté ».', category: 'Navbar', subcategory: 'Neumorphic Navbar', tags: ['neumorphic', 'soft', 'shadow'], style: 'Neumorphism', position: 'Top', behavior: 'Dropdown', usage: ['Portfolio', 'Landing Page'], demoLayout: 'top', thumbnailSection: 'portfolio', component: NeumorphicNavbar, source: NeumorphicNavbarSource }),
+entry({ id: 'flat-navbar', name: 'Flat Navbar', description: 'Navbar plate sans ombre ni bordure : fond primary et texte contrasté uniquement.', category: 'Navbar', subcategory: 'Flat Navbar', tags: ['flat', 'minimal', 'no-shadow'], style: 'Flat', position: 'Top', behavior: 'Dropdown', usage: ['Landing Page', 'Blog'], demoLayout: 'top', thumbnailSection: 'hero', component: FlatNavbar, source: FlatNavbarSource }),
+entry({ id: 'skeuomorphic-navbar', name: 'Skeuomorphic Navbar', description: 'Navbar skeuomorphique : dégradés, bordures, ombres internes simulant du relief.', category: 'Navbar', subcategory: 'Skeuomorphic Navbar', tags: ['skeuomorphic', 'retro', 'depth'], style: 'Skeuomorphic', position: 'Top', behavior: 'Dropdown', usage: ['Portfolio', 'Business Website'], demoLayout: 'top', thumbnailSection: 'portfolio', component: SkeuomorphicNavbar, source: SkeuomorphicNavbarSource }),
+entry({ id: 'transparent-blur-navbar', name: 'Transparent Blur Navbar', description: 'Navbar semi-transparente noire avec backdrop-blur, texte blanc sur fond sombre.', category: 'Navbar', subcategory: 'Transparent Blur Navbar', tags: ['transparent', 'blur', 'dark'], style: 'Glassmorphism', position: 'Overlay', behavior: 'Dropdown', usage: ['Landing Page', 'SaaS'], demoLayout: 'hero-overlay', demoOverlay: true, thumbnailSection: 'hero-dark', component: TransparentBlurNavbar, source: TransparentBlurNavbarSource }),
+entry({ id: 'shadow-navbar', name: 'Shadow Navbar', description: 'Navbar avec ombre portée prononcée vers le bas pour marquer la séparation.', category: 'Navbar', subcategory: 'Shadow Navbar', tags: ['shadow', 'depth', 'separation'], style: 'Modern', position: 'Top', behavior: 'Dropdown', usage: ['Landing Page', 'Business Website'], demoLayout: 'top', thumbnailSection: 'hero', component: ShadowNavbar, source: ShadowNavbarSource }),
+entry({ id: 'elevated-navbar', name: 'Elevated Navbar', description: 'Navbar élevée (ring + shadow-lg) détachée du contenu, style Material flottant.', category: 'Navbar', subcategory: 'Elevated Navbar', tags: ['elevated', 'floating', 'ring'], style: 'Material', position: 'Floating', behavior: 'Dropdown', usage: ['SaaS', 'Application Web'], demoLayout: 'floating-top', demoOverlay: true, thumbnailSection: 'saas', component: ElevatedNavbar, source: ElevatedNavbarSource }),
+entry({ id: 'gradient-border-navbar', name: 'Gradient Border Navbar', description: 'Navbar encadrée par une bordure en dégradé (primary → accent) de 2 px.', category: 'Navbar', subcategory: 'Gradient Border Navbar', tags: ['gradient', 'border', 'glow'], style: 'Gradient', position: 'Floating', behavior: 'Dropdown', usage: ['SaaS', 'Landing Page'], demoLayout: 'floating-top', demoOverlay: true, thumbnailSection: 'saas', component: GradientBorderNavbar, source: GradientBorderNavbarSource }),
+entry({ id: 'monochrome-navbar', name: 'Monochrome Navbar', description: 'Navbar monochrome en niveaux de gris avec accent encre/blanc.', category: 'Navbar', subcategory: 'Monochrome Navbar', tags: ['monochrome', 'grayscale', 'neutral'], style: 'Monochrome', position: 'Top', behavior: 'Dropdown', usage: ['Blog', 'Documentation'], demoLayout: 'top', thumbnailSection: 'blog', component: MonochromeNavbar, source: MonochromeNavbarSource }),
+entry({ id: 'editorial-navbar', name: 'Editorial Navbar', description: 'Navbar éditoriale en serif (Georgia), accents magazine et lien d’abonnement.', category: 'Navbar', subcategory: 'Editorial Navbar', tags: ['editorial', 'serif', 'magazine'], style: 'Editorial', position: 'Top', behavior: 'Dropdown', usage: ['Blog', 'Portfolio'], demoLayout: 'top', thumbnailSection: 'blog', component: EditorialNavbar, source: EditorialNavbarSource }),
+entry({ id: 'typography-navbar', name: 'Typography-based Navbar', description: 'Navbar dominée par la typographie : logo XXL en lowercase et liens sans ornement.', category: 'Navbar', subcategory: 'Typography-based Navbar', tags: ['typography', 'display', 'wordmark'], style: 'Editorial', position: 'Top', behavior: 'Dropdown', usage: ['Portfolio', 'Blog'], demoLayout: 'top', thumbnailSection: 'portfolio', component: TypographyNavbar, source: TypographyNavbarSource }),
+entry({ id: 'text-only-navbar', name: 'Text-only Navbar', description: 'Navbar sans aucun icône ni image : uniquement du texte en petites capitales.', category: 'Navbar', subcategory: 'Text-only Navbar', tags: ['text-only', 'uppercase', 'minimal'], style: 'Minimal', position: 'Top', behavior: 'Dropdown', usage: ['Blog', 'Documentation'], demoLayout: 'top', thumbnailSection: 'blog', component: TextOnlyNavbar, source: TextOnlyNavbarSource }),
+entry({ id: 'icon-text-navbar', name: 'Icon + Text Navbar', description: 'Chaque lien combine une icône et un libellé pour maximiser la reconnaissance.', category: 'Navbar', subcategory: 'Icon + Text Navbar', tags: ['icon', 'label', 'combined'], style: 'Modern', position: 'Top', behavior: 'Dropdown', usage: ['Application Web', 'SaaS'], demoLayout: 'top', thumbnailSection: 'saas', component: IconTextNavbar, source: IconTextNavbarSource }),
+
+// D. Comportement
+entry({ id: 'contextual-navigation', name: 'Contextual Navigation', description: 'Navigation qui change entièrement d’onglets selon le contexte choisi (développement / support).', category: 'Advanced Navigation', subcategory: 'Contextual Navigation', tags: ['contextual', 'dynamic', 'switch'], style: 'Modern', position: 'Top', behavior: 'Context', usage: ['Documentation', 'Application Web'], demoLayout: 'shell', thumbnailSection: 'docs', component: ContextualNavigation, source: ContextualNavigationSource }),
+entry({ id: 'progressive-navigation', name: 'Progressive Navigation', description: 'Navigation par étapes (stepper) avec complétion cochée et progression linéaire.', category: 'Advanced Navigation', subcategory: 'Progressive Navigation', tags: ['stepper', 'wizard', 'steps'], style: 'Modern', position: 'Top', behavior: 'Click', usage: ['Application Web', 'SaaS'], demoLayout: 'top', thumbnailSection: 'saas', component: ProgressiveNavigation, source: ProgressiveNavigationSource }),
+entry({ id: 'smart-navigation', name: 'Smart Navigation', description: 'Sidebar « smart » avec indicateur actif contextuel et sections auto-surlignées.', category: 'Sidebar', subcategory: 'Smart Navigation', tags: ['smart', 'contextual', 'auto'], style: 'Modern', position: 'Left', behavior: 'Static', usage: ['Documentation', 'Application Web'], demoLayout: 'shell', thumbnailSection: 'docs', component: SmartNavigation, source: SmartNavigationSource }),
+
+// E. SaaS / Dashboard
+entry({ id: 'primary-secondary-sidebar', name: 'Primary + Secondary Sidebar', description: 'Deux sidebars pleines : navigation primaire et sous-navigation contextuelle.', category: 'Dashboard Navigation', subcategory: 'Primary + Secondary Sidebar', tags: ['two-sidebars', 'primary', 'secondary'], style: 'Modern', position: 'Left', behavior: 'Nested', usage: ['Dashboard', 'SaaS'], demoLayout: 'shell', thumbnailSection: 'dashboard', component: PrimarySecondarySidebar, source: PrimarySecondarySidebarSource }),
+entry({ id: 'sidebar-bottom-navigation', name: 'Sidebar + Bottom Navigation', description: 'Sidebar sur desktop, tab bar inférieure sur mobile — même ensemble de destinations.', category: 'Dashboard Navigation', subcategory: 'Sidebar + Bottom Navigation', tags: ['sidebar', 'bottom', 'responsive'], style: 'Modern', position: 'Left', behavior: 'Static', usage: ['Dashboard', 'Mobile Application'], demoLayout: 'shell', thumbnailSection: 'dashboard', component: SidebarBottomNavigation, source: SidebarBottomNavigationSource }),
+entry({ id: 'sidebar-contextual-navigation', name: 'Sidebar + Contextual Navigation', description: 'Rail d’icônes + panneau contextuel qui change selon la section active.', category: 'Dashboard Navigation', subcategory: 'Sidebar + Contextual Navigation', tags: ['sidebar', 'contextual', 'rail'], style: 'Modern', position: 'Left', behavior: 'Nested', usage: ['Dashboard', 'SaaS'], demoLayout: 'shell', thumbnailSection: 'dashboard', component: SidebarContextualNavigation, source: SidebarContextualNavigationSource }),
+entry({ id: 'organization-switcher-header', name: 'Organization Switcher Header', description: 'Header avec sélecteur d’organisation (plan Enterprise/Pro/Free) et menu complet.', category: 'Header', subcategory: 'Organization Switcher Header', tags: ['organization', 'switcher', 'multi-tenant'], style: 'Modern', position: 'Top', behavior: 'Click', usage: ['SaaS', 'Application Web'], demoLayout: 'top', thumbnailSection: 'dashboard', component: OrganizationSwitcherHeader, source: OrganizationSwitcherHeaderSource }),
+entry({ id: 'project-based-navigation', name: 'Project-based Navigation', description: 'Navigation organisée autour d’un projet actif : liste de projets + onglets projet.', category: 'Dashboard Navigation', subcategory: 'Project-based Navigation', tags: ['project', 'tabs', 'workspace'], style: 'Modern', position: 'Left', behavior: 'Click', usage: ['Dashboard', 'SaaS'], demoLayout: 'shell', thumbnailSection: 'dashboard', component: ProjectBasedNavigation, source: ProjectBasedNavigationSource }),
+entry({ id: 'resource-navigation', name: 'Resource Navigation', description: 'Sidebar de ressources (docs, API, guides, tutoriels, FAQ, support, communauté).', category: 'Sidebar', subcategory: 'Resource Navigation', tags: ['resources', 'docs', 'sidebar'], style: 'Modern', position: 'Left', behavior: 'Static', usage: ['Documentation', 'Application Web'], demoLayout: 'shell', thumbnailSection: 'docs', component: ResourceNavigation, source: ResourceNavigationSource }),
+
+// F. Responsive
+entry({ id: 'tablet-collapsible-navigation', name: 'Tablet Collapsible Navigation', description: 'Navbar qui ne se replie qu’aux breakpoints tablette/mobile (@2xl), liens en grille dans le panneau.', category: 'Navbar', subcategory: 'Tablet Collapsible Navigation', tags: ['tablet', 'collapsible', 'grid-menu'], style: 'Modern', position: 'Top', behavior: 'Dropdown', usage: ['Business Website', 'SaaS'], demoLayout: 'top', thumbnailSection: 'hero', component: TabletCollapsibleNavigation, source: TabletCollapsibleNavigationSource }),
+entry({ id: 'hybrid-navigation', name: 'Hybrid Navigation', description: 'Navigation hybride : liens horizontaux avec icônes sur desktop, barre compacte + hamburger en mobile.', category: 'Navbar', subcategory: 'Hybrid Navigation', tags: ['hybrid', 'responsive', 'icons'], style: 'Modern', position: 'Top', behavior: 'Dropdown', usage: ['SaaS', 'Application Web'], demoLayout: 'top', thumbnailSection: 'saas', component: HybridNavigation, source: HybridNavigationSource }),
+
+// H. Combinaisons restantes
+entry({ id: 'sidebar-topbar-profile', name: 'Sidebar + Topbar + Profile', description: 'Sidebar + topbar avec titre et menu profil complet (avatar, prénom, déconnexion).', category: 'Dashboard Navigation', subcategory: 'Sidebar + Topbar + Profile', tags: ['sidebar', 'topbar', 'profile'], style: 'Modern', position: 'Left', behavior: 'Nested', usage: ['Dashboard', 'SaaS'], demoLayout: 'shell', thumbnailSection: 'dashboard', component: SidebarTopbarProfile, source: SidebarTopbarProfileSource }),
+entry({ id: 'transparent-sticky-header-cta', name: 'Transparent Sticky Header + CTA', description: 'Header sticky transparent sur hero sombre, devient solide au scroll ; CTA proéminent.', category: 'Header', subcategory: 'Transparent Sticky Header + CTA', tags: ['transparent', 'sticky', 'cta'], style: 'Glassmorphism', position: 'Overlay', behavior: 'Scroll-aware', usage: ['Landing Page', 'SaaS'], demoLayout: 'hero-overlay', demoOverlay: true, thumbnailSection: 'hero-dark', component: TransparentStickyHeaderCta, source: TransparentStickyHeaderCtaSource }),
+entry({ id: 'sidebar-breadcrumb-contextual-actions', name: 'Sidebar + Breadcrumb + Contextual Actions', description: 'Sidebar + topbar avec fil d’Ariane et actions contextuelles (éditer, partager, exporter, notifier).', category: 'Dashboard Navigation', subcategory: 'Sidebar + Breadcrumb + Contextual Actions', tags: ['sidebar', 'breadcrumb', 'actions'], style: 'Modern', position: 'Left', behavior: 'Static', usage: ['Dashboard', 'Application Web'], demoLayout: 'shell', thumbnailSection: 'dashboard', component: SidebarBreadcrumbContextualActions, source: SidebarBreadcrumbContextualActionsSource }),
+entry({ id: 'multi-level-sidebar-topbar', name: 'Multi-level Sidebar + Topbar', description: 'Arborescence multi-niveaux dans la sidebar + topbar minimal avec avatar.', category: 'Dashboard Navigation', subcategory: 'Multi-level Sidebar + Topbar', tags: ['multi-level', 'tree', 'topbar'], style: 'Modern', position: 'Left', behavior: 'Nested', usage: ['Documentation', 'Application Web'], demoLayout: 'shell', thumbnailSection: 'docs', component: MultiLevelSidebarTopbar, source: MultiLevelSidebarTopbarSource }),
+entry({ id: 'floating-sidebar-floating-topbar', name: 'Floating Sidebar + Floating Topbar', description: 'Sidebar et topbar flottantes séparées, chacune avec coins arrondis et ombre portée.', category: 'Floating Navigation', subcategory: 'Floating Sidebar + Floating Topbar', tags: ['floating', 'sidebar', 'topbar'], style: 'Modern', position: 'Floating', behavior: 'Collapsible', usage: ['Dashboard', 'SaaS'], demoLayout: 'shell', thumbnailSection: 'dashboard', component: FloatingSidebarFloatingTopbar, source: FloatingSidebarFloatingTopbarSource }),
+entry({ id: 'search-centric-header-sidebar', name: 'Search-centric Header + Sidebar', description: 'Sidebar de navigation + header dominé par une grande barre de recherche centrée.', category: 'Header', subcategory: 'Search-centric Header + Sidebar', tags: ['search', 'sidebar', 'centered'], style: 'Modern', position: 'Left', behavior: 'Static', usage: ['Documentation', 'SaaS'], demoLayout: 'shell', thumbnailSection: 'docs', component: SearchCentricHeaderSidebar, source: SearchCentricHeaderSidebarSource }),
+entry({ id: 'workspace-header-project-navigation', name: 'Workspace Header + Project Navigation', description: 'Sidebar combinant sélecteur d’espace, sélecteur de projet et navigation projet complète.', category: 'SaaS Navigation', subcategory: 'Workspace Header + Project Navigation', tags: ['workspace', 'project', 'switchers'], style: 'Modern', position: 'Left', behavior: 'Click', usage: ['SaaS', 'Dashboard'], demoLayout: 'shell', thumbnailSection: 'dashboard', component: WorkspaceHeaderProjectNavigation, source: WorkspaceHeaderProjectNavigationSource }),
+entry({ id: 'header-secondary-toolbar', name: 'Header + Secondary Toolbar', description: 'Header + barre secondaire de filtres/tri/export et CTA « Nouveau ».', category: 'Header', subcategory: 'Header + Secondary Toolbar', tags: ['toolbar', 'filters', 'actions'], style: 'Modern', position: 'Top', behavior: 'Click', usage: ['Dashboard', 'Application Web'], demoLayout: 'shell', thumbnailSection: 'dashboard', component: HeaderSecondaryToolbar, source: HeaderSecondaryToolbarSource }),
 ]
